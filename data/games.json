@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29 10:50 JST",
+ "updated": "2026-11-30 11:24 JST",
  "rankSources": "1〜100位 AppMedia / 101位以降 Game-i",
- "rankingSize": 159,
+ "rankingSize": 157,
  "playing": [
   {
    "value": "コンパス",
    "label": "＃コンパス 戦闘摂理解析システム",
-   "rank": 22
+   "rank": 42
   },
   {
    "value": "AFKアリーナ",
@@ -26,12 +26,12 @@
   {
    "value": "Call of Duty",
    "label": "Call of Duty: Mobile",
-   "rank": 135
+   "rank": 156
   },
   {
    "value": "DQウォーク",
    "label": "ドラゴンクエストウォーク",
-   "rank": 43
+   "rank": 32
   },
   {
    "value": "Echocalypse",
@@ -46,7 +46,7 @@
   {
    "value": "Fate/GO",
    "label": "Fate/Grand Order",
-   "rank": 12
+   "rank": 10
   },
   {
    "value": "LINE MF",
@@ -56,27 +56,27 @@
   {
    "value": "Master Duel",
    "label": "遊戯王 マスターデュエル",
-   "rank": 57
+   "rank": 110
   },
   {
    "value": "NIKKE",
    "label": "勝利の女神：NIKKE",
-   "rank": 50
+   "rank": 41
   },
   {
    "value": "Pokémon Trading Card Game Pocket",
    "label": "Pokémon TCG Pocket",
-   "rank": 24
+   "rank": 25
   },
   {
    "value": "Pokémon GO",
    "label": "Pokémon GO",
-   "rank": 6
+   "rank": 11
   },
   {
    "value": "PokémonMaster",
    "label": "ポケモンマスターズ EX",
-   "rank": 58
+   "rank": 137
   },
   {
    "value": "PSO2es",
@@ -86,7 +86,7 @@
   {
    "value": "PUBG",
    "label": "PUBG MOBILE",
-   "rank": 189
+   "rank": null
   },
   {
    "value": "アサルトリリィ",
@@ -108,13 +108,13 @@
    "label": "うたわれるもの ロストフラグ",
    "rank": null,
    "sunsetting": true,
-   "missDays": 93,
+   "missDays": 94,
    "reason": "検索結果に本タイトルが無い（スマホで読むうたわれるもの vol.03, アナザーエデン 時空を超える猫, オトギフロンティア）"
   },
   {
    "value": "ウマ娘",
    "label": "ウマ娘 プリティーダービー",
-   "rank": 26
+   "rank": 23
   },
   {
    "value": "おねがい社長！",
@@ -129,7 +129,7 @@
   {
    "value": "グラクロ",
    "label": "七つの大罪 光と闇の交戦 : グラクロ",
-   "rank": 38
+   "rank": 48
   },
   {
    "value": "グラブル",
@@ -144,7 +144,7 @@
   {
    "value": "ゼンレスゾーンゼロ",
    "label": "ゼンレスゾーンゼロ",
-   "rank": 194
+   "rank": 163
   },
   {
    "value": "チェンクロ",
@@ -154,7 +154,7 @@
   {
    "value": "ツムツム",
    "label": "LINE：ディズニー ツムツム",
-   "rank": 46
+   "rank": 38
   },
   {
    "value": "ディスガイアRPG",
@@ -174,12 +174,12 @@
   {
    "value": "プリコネR",
    "label": "プリンセスコネクト！Re:Dive",
-   "rank": null
+   "rank": 200
   },
   {
    "value": "ブルーアーカイブ",
    "label": "ブルーアーカイブ",
-   "rank": 112
+   "rank": 132
   },
   {
    "value": "ブレソル",
@@ -189,12 +189,12 @@
   {
    "value": "ヘブバン",
    "label": "ヘブンバーンズレッド",
-   "rank": 52
+   "rank": 107
   },
   {
    "value": "まおりゅう",
    "label": "転スラ 魔王と竜の建国譚",
-   "rank": 145
+   "rank": 173
   },
   {
    "value": "まどドラ",
@@ -224,12 +224,12 @@
   {
    "value": "原神",
    "label": "原神",
-   "rank": 128
+   "rank": 134
   },
   {
    "value": "荒野行動",
    "label": "荒野行動",
-   "rank": 47
+   "rank": 50
   },
   {
    "value": "走れ！女神",
@@ -244,7 +244,7 @@
   {
    "value": "崩壊：スターレイル",
    "label": "崩壊：スターレイル",
-   "rank": 31
+   "rank": 28
   },
   {
    "value": "崩壊3rd",
@@ -266,13 +266,13 @@
    "label": "モンギル：STAR DIVE",
    "rank": null,
    "sunsetting": true,
-   "missDays": 93,
+   "missDays": 94,
    "reason": "ストアに終了告知（サービス終了）"
   },
   {
    "value": "Gジェネ ET",
    "label": "SDガンダム ジージェネレーション エターナル",
-   "rank": null
+   "rank": 119
   },
   {
    "value": "七つの大罪：Origin",
@@ -282,7 +282,7 @@
   {
    "value": "アークナイツ：エンドフィールド",
    "label": "アークナイツ：エンドフィールド",
-   "rank": 171
+   "rank": 196
   }
  ],
  "trending": [
@@ -302,54 +302,54 @@
    "rank": 3
   },
   {
-   "value": "にゃんこ大戦争",
-   "label": "にゃんこ大戦争",
+   "value": "ホワイトアウト・サバイバル",
+   "label": "ホワイトアウト・サバイバル",
    "rank": 4
   },
   {
-   "value": "ホワイトアウト・サバイバル",
-   "label": "ホワイトアウト・サバイバル",
+   "value": "にゃんこ大戦争",
+   "label": "にゃんこ大戦争",
    "rank": 5
   },
   {
    "value": "ゴシップハーバー：マージ & ストーリー",
    "label": "ゴシップハーバー：マージ & ストーリー",
-   "rank": 7
+   "rank": 6
   },
   {
    "value": "プロ野球スピリッツＡ",
    "label": "プロ野球スピリッツＡ",
-   "rank": 8
+   "rank": 7
   },
   {
    "value": "ロイヤルマッチ（Royal Match)",
    "label": "ロイヤルマッチ（Royal Match)",
+   "rank": 8
+  },
+  {
+   "value": "モンスターストライク",
+   "label": "モンスターストライク",
    "rank": 9
   },
   {
-   "value": "学園アイドルマスター",
-   "label": "学園アイドルマスター",
-   "rank": 10
-  },
-  {
-   "value": "ホロライブドリームス",
-   "label": "ホロライブドリームス",
-   "rank": 11
-  },
-  {
-   "value": "パズル&サバイバル",
-   "label": "パズル&サバイバル",
-   "rank": 13
-  },
-  {
-   "value": "雀魂 -じゃんたま-",
-   "label": "雀魂 -じゃんたま-",
-   "rank": 14
+   "value": "バンドリ！アワーノーツ",
+   "label": "バンドリ！アワーノーツ",
+   "rank": 12
   },
   {
    "value": "キングショット",
    "label": "キングショット",
+   "rank": 14
+  },
+  {
+   "value": "トゥーンブラスト",
+   "label": "トゥーンブラスト",
    "rank": 15
+  },
+  {
+   "value": "雀魂 -じゃんたま-",
+   "label": "雀魂 -じゃんたま-",
+   "rank": 16
   },
   {
    "value": "グルメ・ジャーニー",
@@ -357,13 +357,13 @@
    "rank": 17
   },
   {
-   "value": "LINE ポコポコ：3マッチパズルゲーム",
-   "label": "LINE ポコポコ：3マッチパズルゲーム",
+   "value": "学園アイドルマスター",
+   "label": "学園アイドルマスター",
    "rank": 18
   },
   {
-   "value": "トゥーンブラスト",
-   "label": "トゥーンブラスト",
+   "value": "パズル&サバイバル",
+   "label": "パズル&サバイバル",
    "rank": 19
   },
   {
@@ -372,402 +372,380 @@
    "rank": 20
   },
   {
-   "value": "デュエル・マスターズ プレイス",
-   "label": "デュエル・マスターズ プレイス",
+   "value": "LINE ポコポコ：3マッチパズルゲーム",
+   "label": "LINE ポコポコ：3マッチパズルゲーム",
    "rank": 21
   },
   {
-   "value": "三國志 真戦",
-   "label": "三國志 真戦",
-   "rank": 23
+   "value": "ホロライブドリームス",
+   "label": "ホロライブドリームス",
+   "rank": 22
   },
   {
-   "value": "信長の野望 真戦",
-   "label": "信長の野望 真戦",
-   "rank": 25
+   "value": "あんさんぶるスターズ！！Music",
+   "label": "あんさんぶるスターズ！！Music",
+   "rank": 24
   },
   {
    "value": "ラストウォー：サバイバル",
    "label": "ラストウォー：サバイバル",
-   "rank": 27
-  },
-  {
-   "value": "トップロード",
-   "label": "トップロード",
-   "rank": 28
-  },
-  {
-   "value": "デジモンアリシオン",
-   "label": "デジモンアリシオン",
-   "rank": 29
-  },
-  {
-   "value": "呪術廻戦 ファントムパレード",
-   "label": "呪術廻戦 ファントムパレード",
-   "rank": 30
-  },
-  {
-   "value": "モンスターストライク",
-   "label": "モンスターストライク",
-   "rank": 32
+   "rank": 26
   },
   {
    "value": "ガーデンスケイプ (Gardenscapes)",
    "label": "ガーデンスケイプ (Gardenscapes)",
-   "rank": 33
-  },
-  {
-   "value": "イナズマイレブン クロス | 超次元サッカーシミュレーション",
-   "label": "イナズマイレブン クロス | 超次元サッカーシミュレーション",
-   "rank": 34
-  },
-  {
-   "value": "モンスターハンターNow",
-   "label": "モンスターハンターNow",
-   "rank": 35
-  },
-  {
-   "value": "ブロスタ",
-   "label": "ブロスタ",
-   "rank": 36
-  },
-  {
-   "value": "ONE PIECE バウンティラッシュ - アクションゲーム",
-   "label": "ONE PIECE バウンティラッシュ - アクションゲーム",
-   "rank": 37
-  },
-  {
-   "value": "パラノイズ",
-   "label": "パラノイズ",
-   "rank": 39
-  },
-  {
-   "value": "ホームスケイプ (Homescapes)",
-   "label": "ホームスケイプ (Homescapes)",
-   "rank": 40
-  },
-  {
-   "value": "ドラゴンボール レジェンズ",
-   "label": "ドラゴンボール レジェンズ",
-   "rank": 41
+   "rank": 27
   },
   {
    "value": "タウンシップ (Township)",
    "label": "タウンシップ (Township)",
-   "rank": 42
+   "rank": 29
+  },
+  {
+   "value": "トップロード",
+   "label": "トップロード",
+   "rank": 30
+  },
+  {
+   "value": "ホームスケイプ (Homescapes)",
+   "label": "ホームスケイプ (Homescapes)",
+   "rank": 31
+  },
+  {
+   "value": "デジモンアリシオン",
+   "label": "デジモンアリシオン",
+   "rank": 34
   },
   {
    "value": "ロイヤルキングダム (Royal Kingdom)",
    "label": "ロイヤルキングダム (Royal Kingdom)",
-   "rank": 45
+   "rank": 35
   },
   {
-   "value": "マビノギモバイル",
-   "label": "マビノギモバイル",
-   "rank": 48
+   "value": "デュエル・マスターズ プレイス",
+   "label": "デュエル・マスターズ プレイス",
+   "rank": 36
   },
   {
-   "value": "ドラゴンボールZ ドッカンバトル",
-   "label": "ドラゴンボールZ ドッカンバトル",
-   "rank": 49
+   "value": "呪術廻戦 ファントムパレード",
+   "label": "呪術廻戦 ファントムパレード",
+   "rank": 37
+  },
+  {
+   "value": "ドラゴンボール レジェンズ",
+   "label": "ドラゴンボール レジェンズ",
+   "rank": 39
+  },
+  {
+   "value": "ブロスタ",
+   "label": "ブロスタ",
+   "rank": 40
+  },
+  {
+   "value": "ONE PIECE バウンティラッシュ - アクションゲーム",
+   "label": "ONE PIECE バウンティラッシュ - アクションゲーム",
+   "rank": 43
   },
   {
    "value": "ハリウッドマージ",
    "label": "ハリウッドマージ",
-   "rank": 51
+   "rank": 44
+  },
+  {
+   "value": "モンスターハンターNow",
+   "label": "モンスターハンターNow",
+   "rank": 45
+  },
+  {
+   "value": "パラノイズ",
+   "label": "パラノイズ",
+   "rank": 46
   },
   {
    "value": "フィッシュダム(Fishdom)",
    "label": "フィッシュダム(Fishdom)",
+   "rank": 47
+  },
+  {
+   "value": "三國志 真戦",
+   "label": "三國志 真戦",
+   "rank": 49
+  },
+  {
+   "value": "信長の野望 真戦",
+   "label": "信長の野望 真戦",
+   "rank": 51
+  },
+  {
+   "value": "ディズニー スパークリンク・スターズ",
+   "label": "ディズニー スパークリンク・スターズ",
+   "rank": 52
+  },
+  {
+   "value": "マビノギモバイル",
+   "label": "マビノギモバイル",
    "rank": 53
   },
   {
-   "value": "eFootball™ウイコレ CHAMPION SQUADS",
-   "label": "eFootball™ウイコレ CHAMPION SQUADS",
+   "value": "イナズマイレブン クロス | 超次元サッカーシミュレーション",
+   "label": "イナズマイレブン クロス | 超次元サッカーシミュレーション",
    "rank": 54
   },
   {
-   "value": "信長の野望 覇道",
-   "label": "信長の野望 覇道",
+   "value": "Pokémon Sleep",
+   "label": "Pokémon Sleep",
    "rank": 55
+  },
+  {
+   "value": "モンスターサバイバル",
+   "label": "モンスターサバイバル",
+   "rank": 56
+  },
+  {
+   "value": "メメントモリ",
+   "label": "メメントモリ",
+   "rank": 57
   },
   {
    "value": "ラストZ：サバイバルシューティング",
    "label": "ラストZ：サバイバルシューティング",
-   "rank": 56
+   "rank": 58
   },
   {
-   "value": "トリッカル・もちもちほっペ大作戦",
-   "label": "トリッカル・もちもちほっペ大作戦",
+   "value": "信長の野望 覇道",
+   "label": "信長の野望 覇道",
    "rank": 59
   },
   {
-   "value": "レーシングマスター",
-   "label": "レーシングマスター",
+   "value": "ドラゴンボールZ ドッカンバトル",
+   "label": "ドラゴンボールZ ドッカンバトル",
    "rank": 60
   },
   {
-   "value": "アズールプロミリア",
-   "label": "アズールプロミリア",
+   "value": "ダックサバイバー",
+   "label": "ダックサバイバー",
    "rank": 61
   },
   {
    "value": "セガNET麻雀 MJ",
    "label": "セガNET麻雀 MJ",
-   "rank": 62
-  },
-  {
-   "value": "ダックサバイバー",
-   "label": "ダックサバイバー",
    "rank": 63
-  },
-  {
-   "value": "ONE PIECE トレジャークルーズ",
-   "label": "ONE PIECE トレジャークルーズ",
-   "rank": 64
-  },
-  {
-   "value": "あんさんぶるスターズ！！Music",
-   "label": "あんさんぶるスターズ！！Music",
-   "rank": 65
-  },
-  {
-   "value": "ロマンシング サガ リ・ユニバース/戦略RPG",
-   "label": "ロマンシング サガ リ・ユニバース/戦略RPG",
-   "rank": 67
-  },
-  {
-   "value": "Travel Town - マージアドベンチャー",
-   "label": "Travel Town - マージアドベンチャー",
-   "rank": 68
-  },
-  {
-   "value": "放置少女 - 百花繚乱の萌姫たち",
-   "label": "放置少女 - 百花繚乱の萌姫たち",
-   "rank": 69
-  },
-  {
-   "value": "モンスターサバイバル",
-   "label": "モンスターサバイバル",
-   "rank": 70
-  },
-  {
-   "value": "ツリーオブセイヴァー：ネバーランド",
-   "label": "ツリーオブセイヴァー：ネバーランド",
-   "rank": 71
-  },
-  {
-   "value": "Shadowverse: Worlds Beyond",
-   "label": "Shadowverse: Worlds Beyond",
-   "rank": 72
-  },
-  {
-   "value": "キャンディークラッシュ",
-   "label": "キャンディークラッシュ",
-   "rank": 73
-  },
-  {
-   "value": "シーサイド エスケープ：マージ & ストーリー",
-   "label": "シーサイド エスケープ：マージ & ストーリー",
-   "rank": 75
-  },
-  {
-   "value": "ディズニー スパークリンク・スターズ",
-   "label": "ディズニー スパークリンク・スターズ",
-   "rank": 76
-  },
-  {
-   "value": "Identity V",
-   "label": "Identity V",
-   "rank": 78
   },
   {
    "value": "Butcher Hero：放置系アクションRPG",
    "label": "Butcher Hero：放置系アクションRPG",
-   "rank": 79
+   "rank": 65
   },
   {
    "value": "波乱水世界",
    "label": "波乱水世界",
-   "rank": 80
+   "rank": 66
   },
   {
-   "value": "Pokémon Sleep",
-   "label": "Pokémon Sleep",
-   "rank": 81
+   "value": "トリッカル・もちもちほっペ大作戦",
+   "label": "トリッカル・もちもちほっペ大作戦",
+   "rank": 67
   },
   {
-   "value": "キングダム 覇道『キングダム』の戦略ゲームが登場",
-   "label": "キングダム 覇道『キングダム』の戦略ゲームが登場",
-   "rank": 82
+   "value": "キャンディークラッシュ",
+   "label": "キャンディークラッシュ",
+   "rank": 69
   },
   {
-   "value": "Pikmin Bloom",
-   "label": "Pikmin Bloom",
-   "rank": 83
+   "value": "アズールプロミリア",
+   "label": "アズールプロミリア",
+   "rank": 70
   },
   {
-   "value": "メメントモリ",
-   "label": "メメントモリ",
-   "rank": 84
-  },
-  {
-   "value": "セルサバイバー - シューティングゲーム",
-   "label": "セルサバイバー - シューティングゲーム",
-   "rank": 85
-  },
-  {
-   "value": "プロジェクトセカイ カラフルステージ！ feat. 初音ミク",
-   "label": "プロジェクトセカイ カラフルステージ！ feat. 初音ミク",
-   "rank": 86
-  },
-  {
-   "value": "転生したらスライムだった件 魔王と竜の建国譚【まおりゅう】",
-   "label": "転生したらスライムだった件 魔王と竜の建国譚【まおりゅう】",
-   "rank": 87
-  },
-  {
-   "value": "ドラゴンクエストタクト ドラクエのタクティクスRPG",
-   "label": "ドラゴンクエストタクト ドラクエのタクティクスRPG",
-   "rank": 88
-  },
-  {
-   "value": "ドラゴンクエストスマッシュグロウ ドラクエローグライトRPG",
-   "label": "ドラゴンクエストスマッシュグロウ ドラクエローグライトRPG",
-   "rank": 89
-  },
-  {
-   "value": "東京ディバンカー",
-   "label": "東京ディバンカー",
-   "rank": 90
-  },
-  {
-   "value": "ゴールデンホイヤー スロット〜パチンコ·パチスロカジノゲーム",
-   "label": "ゴールデンホイヤー スロット〜パチンコ·パチスロカジノゲーム",
-   "rank": 91
-  },
-  {
-   "value": "ミステリータウン：マージゲーム (Mystery Town)",
-   "label": "ミステリータウン：マージゲーム (Mystery Town)",
-   "rank": 92
-  },
-  {
-   "value": "マージクッキング テーマレストラン",
-   "label": "マージクッキング テーマレストラン",
-   "rank": 93
-  },
-  {
-   "value": "マージマンション : パズル & ストーリー",
-   "label": "マージマンション : パズル & ストーリー",
-   "rank": 94
-  },
-  {
-   "value": "チート勇者～インベントリ攻略ゲー～RPG",
-   "label": "チート勇者～インベントリ攻略ゲー～RPG",
-   "rank": 95
+   "value": "eFootball™ウイコレ CHAMPION SQUADS",
+   "label": "eFootball™ウイコレ CHAMPION SQUADS",
+   "rank": 71
   },
   {
    "value": "ローグウィズデッド - 戦略放置RPG",
    "label": "ローグウィズデッド - 戦略放置RPG",
-   "rank": 96
+   "rank": 72
   },
   {
-   "value": "アイドリッシュセブン",
-   "label": "アイドリッシュセブン",
-   "rank": 97
+   "value": "Pikmin Bloom",
+   "label": "Pikmin Bloom",
+   "rank": 73
   },
   {
-   "value": "ラストアサイラム：プレイグ",
-   "label": "ラストアサイラム：プレイグ",
-   "rank": 98
+   "value": "マージクッキング テーマレストラン",
+   "label": "マージクッキング テーマレストラン",
+   "rank": 74
+  },
+  {
+   "value": "キングダム 覇道『キングダム』の戦略ゲームが登場",
+   "label": "キングダム 覇道『キングダム』の戦略ゲームが登場",
+   "rank": 75
+  },
+  {
+   "value": "シーサイド エスケープ：マージ & ストーリー",
+   "label": "シーサイド エスケープ：マージ & ストーリー",
+   "rank": 76
+  },
+  {
+   "value": "レーシングマスター",
+   "label": "レーシングマスター",
+   "rank": 77
+  },
+  {
+   "value": "Travel Town - マージアドベンチャー",
+   "label": "Travel Town - マージアドベンチャー",
+   "rank": 81
+  },
+  {
+   "value": "チート勇者～インベントリ攻略ゲー～RPG",
+   "label": "チート勇者～インベントリ攻略ゲー～RPG",
+   "rank": 83
+  },
+  {
+   "value": "バンドリ！ ガールズバンドパーティ！",
+   "label": "バンドリ！ ガールズバンドパーティ！",
+   "rank": 84
+  },
+  {
+   "value": "放置少女 - 百花繚乱の萌姫たち",
+   "label": "放置少女 - 百花繚乱の萌姫たち",
+   "rank": 85
   },
   {
    "value": "キングダム 頂天",
    "label": "キングダム 頂天",
-   "rank": 100
+   "rank": 86
   },
   {
-   "value": "刀剣乱舞ONLINE",
-   "label": "刀剣乱舞ONLINE",
-   "rank": 169,
-   "category": "Games"
+   "value": "ミステリータウン：マージゲーム (Mystery Town)",
+   "label": "ミステリータウン：マージゲーム (Mystery Town)",
+   "rank": 87
   },
   {
-   "value": "ちいかわぽけっと",
-   "label": "ちいかわぽけっと",
-   "rank": 173,
-   "category": "Games"
+   "value": "Identity V",
+   "label": "Identity V",
+   "rank": 88
   },
   {
-   "value": "君の目的はボクを殺すこと３",
-   "label": "君の目的はボクを殺すこと３",
-   "rank": 174,
-   "category": "Games"
+   "value": "ONE PIECE トレジャークルーズ",
+   "label": "ONE PIECE トレジャークルーズ",
+   "rank": 89
+  },
+  {
+   "value": "セルサバイバー - シューティングゲーム",
+   "label": "セルサバイバー - シューティングゲーム",
+   "rank": 90
+  },
+  {
+   "value": "Shadowverse: Worlds Beyond",
+   "label": "Shadowverse: Worlds Beyond",
+   "rank": 92
+  },
+  {
+   "value": "ツリーオブセイヴァー：ネバーランド",
+   "label": "ツリーオブセイヴァー：ネバーランド",
+   "rank": 93
+  },
+  {
+   "value": "ラストアサイラム：プレイグ",
+   "label": "ラストアサイラム：プレイグ",
+   "rank": 94
+  },
+  {
+   "value": "プロジェクトセカイ カラフルステージ！ feat. 初音ミク",
+   "label": "プロジェクトセカイ カラフルステージ！ feat. 初音ミク",
+   "rank": 95
   },
   {
    "value": "Age of Origins---ゾンビ・末日戦記",
    "label": "Age of Origins---ゾンビ・末日戦記",
-   "rank": 179,
-   "category": "Games"
+   "rank": 97
   },
   {
-   "value": "今生は恋より茶に生きる",
-   "label": "今生は恋より茶に生きる",
-   "rank": 180,
-   "category": "Games"
+   "value": "転生したらスライムだった件 魔王と竜の建国譚【まおりゅう】",
+   "label": "転生したらスライムだった件 魔王と竜の建国譚【まおりゅう】",
+   "rank": 98
   },
   {
-   "value": "ファイアーエムブレム ヒーローズ - 戦略RPGの金字塔",
-   "label": "ファイアーエムブレム ヒーローズ - 戦略RPGの金字塔",
-   "rank": 183,
-   "category": "Games"
+   "value": "ゴールデンホイヤー スロット〜パチンコ·パチスロカジノゲーム",
+   "label": "ゴールデンホイヤー スロット〜パチンコ·パチスロカジノゲーム",
+   "rank": 99
   },
   {
-   "value": "実況パワフルプロ野球",
-   "label": "実況パワフルプロ野球",
-   "rank": 184,
-   "category": "Games"
+   "value": "君の目的はボクを殺すこと３",
+   "label": "君の目的はボクを殺すこと３",
+   "rank": 100
   },
   {
-   "value": "エボニー - 王の帰還",
-   "label": "エボニー - 王の帰還",
-   "rank": 185,
+   "value": "アイドリッシュセブン",
+   "label": "アイドリッシュセブン",
+   "rank": 176,
    "category": "Games"
   },
   {
    "value": "フードスター（Foodstars）:マージ & クック",
    "label": "フードスター（Foodstars）:マージ & クック",
-   "rank": 186,
+   "rank": 177,
    "category": "Games"
   },
   {
-   "value": "トップヒーローズ: キングダムサーガ",
-   "label": "トップヒーローズ: キングダムサーガ",
-   "rank": 191,
+   "value": "ドラゴンクエストスマッシュグロウ ドラクエローグライトRPG",
+   "label": "ドラゴンクエストスマッシュグロウ ドラクエローグライトRPG",
+   "rank": 179,
+   "category": "Games"
+  },
+  {
+   "value": "ロマンシング サガ リ・ユニバース/戦略RPG",
+   "label": "ロマンシング サガ リ・ユニバース/戦略RPG",
+   "rank": 180,
+   "category": "Games"
+  },
+  {
+   "value": "今生は恋より茶に生きる",
+   "label": "今生は恋より茶に生きる",
+   "rank": 181,
+   "category": "Games"
+  },
+  {
+   "value": "エボニー - 王の帰還",
+   "label": "エボニー - 王の帰還",
+   "rank": 184,
+   "category": "Games"
+  },
+  {
+   "value": "東京ディバンカー",
+   "label": "東京ディバンカー",
+   "rank": 189,
    "category": "Games"
   },
   {
    "value": "ディズニー ツイステッドワンダーランド",
    "label": "ディズニー ツイステッドワンダーランド",
-   "rank": 193,
+   "rank": 190,
    "category": "Games"
   },
   {
-   "value": "BLEACH Mirrors High【ミラハイ】",
-   "label": "BLEACH Mirrors High【ミラハイ】",
+   "value": "トップヒーローズ: キングダムサーガ",
+   "label": "トップヒーローズ: キングダムサーガ",
+   "rank": 192,
+   "category": "Games"
+  },
+  {
+   "value": "ドラゴンクエストタクト ドラクエのタクティクスRPG",
+   "label": "ドラゴンクエストタクト ドラクエのタクティクスRPG",
+   "rank": 194,
+   "category": "Games"
+  },
+  {
+   "value": "マージマンション : パズル & ストーリー",
+   "label": "マージマンション : パズル & ストーリー",
    "rank": 197,
    "category": "Games"
   },
   {
-   "value": "X-Clash: サバイバル",
-   "label": "X-Clash: サバイバル",
+   "value": "ちいかわぽけっと",
+   "label": "ちいかわぽけっと",
    "rank": 199,
-   "category": "Games"
-  },
-  {
-   "value": "バンドリ！アワーノーツ",
-   "label": "バンドリ！アワーノーツ",
-   "rank": 200,
    "category": "Games"
   },
   {
@@ -781,13 +759,13 @@
    "rank": null
   },
   {
-   "value": "Bus Traffic Fever!",
-   "label": "Bus Traffic Fever!",
+   "value": "麻雀ブラスト (Mahjong Blast)",
+   "label": "麻雀ブラスト (Mahjong Blast)",
    "rank": null
   },
   {
-   "value": "麻雀ブラスト (Mahjong Blast)",
-   "label": "麻雀ブラスト (Mahjong Blast)",
+   "value": "Bus Traffic Fever!",
+   "label": "Bus Traffic Fever!",
    "rank": null
   },
   {
@@ -806,23 +784,13 @@
    "rank": null
   },
   {
-   "value": "[777Real]パチスロ かぐや様は告らせたい",
-   "label": "[777Real]パチスロ かぐや様は告らせたい",
-   "rank": null
-  },
-  {
    "value": "Cutie Sort - ねこソート かわいい色分けゲーム",
    "label": "Cutie Sort - ねこソート かわいい色分けゲーム",
    "rank": null
   },
   {
-   "value": "ケロロ軍曹 ぽちっと大出動であります！",
-   "label": "ケロロ軍曹 ぽちっと大出動であります！",
-   "rank": null
-  },
-  {
-   "value": "タンクバスターズ：破壊バトル",
-   "label": "タンクバスターズ：破壊バトル",
+   "value": "[777Real]パチスロ かぐや様は告らせたい",
+   "label": "[777Real]パチスロ かぐや様は告らせたい",
    "rank": null
   },
   {
@@ -831,13 +799,18 @@
    "rank": null
   },
   {
-   "value": "Fresh Today: Cozy Supermarket",
-   "label": "Fresh Today: Cozy Supermarket",
+   "value": "ケロロ軍曹 ぽちっと大出動であります！",
+   "label": "ケロロ軍曹 ぽちっと大出動であります！",
    "rank": null
   },
   {
-   "value": "モンモンマスターズ",
-   "label": "モンモンマスターズ",
+   "value": "マイキャリ｜野球シミュレーションゲーム",
+   "label": "マイキャリ｜野球シミュレーションゲーム",
+   "rank": null
+  },
+  {
+   "value": "タンクバスターズ：破壊バトル",
+   "label": "タンクバスターズ：破壊バトル",
    "rank": null
   },
   {
@@ -856,28 +829,18 @@
    "rank": null
   },
   {
+   "value": "マージバブル (Merge Bubbles)：ワードゲーム",
+   "label": "マージバブル (Merge Bubbles)：ワードゲーム",
+   "rank": null
+  },
+  {
+   "value": "Fresh Today: Cozy Supermarket",
+   "label": "Fresh Today: Cozy Supermarket",
+   "rank": null
+  },
+  {
    "value": "Jewel Coloring",
    "label": "Jewel Coloring",
-   "rank": null
-  },
-  {
-   "value": "Cube Smash - キューブパズル",
-   "label": "Cube Smash - キューブパズル",
-   "rank": null
-  },
-  {
-   "value": "Food Hunt: Pixel Puzzle",
-   "label": "Food Hunt: Pixel Puzzle",
-   "rank": null
-  },
-  {
-   "value": "どこでもパーティーゲーム「どこパ」：ワードウルフオンライン",
-   "label": "どこでもパーティーゲーム「どこパ」：ワードウルフオンライン",
-   "rank": null
-  },
-  {
-   "value": "Brain Puzzle 3: Crazy Mind",
-   "label": "Brain Puzzle 3: Crazy Mind",
    "rank": null
   },
   {
@@ -886,8 +849,18 @@
    "rank": null
   },
   {
-   "value": "Fish Sort Puzzle:フィッシュソート泡を消そう",
-   "label": "Fish Sort Puzzle:フィッシュソート泡を消そう",
+   "value": "モンモンマスターズ",
+   "label": "モンモンマスターズ",
+   "rank": null
+  },
+  {
+   "value": "Cube Smash - キューブパズル",
+   "label": "Cube Smash - キューブパズル",
+   "rank": null
+  },
+  {
+   "value": "Brain Puzzle 3: Crazy Mind",
+   "label": "Brain Puzzle 3: Crazy Mind",
    "rank": null
   },
   {
@@ -896,8 +869,38 @@
    "rank": null
   },
   {
-   "value": "Sand Blocks: Drop Puzzle",
-   "label": "Sand Blocks: Drop Puzzle",
+   "value": "Food Hunt: Pixel Puzzle",
+   "label": "Food Hunt: Pixel Puzzle",
+   "rank": null
+  },
+  {
+   "value": "Sandy Bus: Masterpiece",
+   "label": "Sandy Bus: Masterpiece",
+   "rank": null
+  },
+  {
+   "value": "どこでもパーティーゲーム「どこパ」：ワードウルフオンライン",
+   "label": "どこでもパーティーゲーム「どこパ」：ワードウルフオンライン",
+   "rank": null
+  },
+  {
+   "value": "Fish Sort Puzzle:フィッシュソート泡を消そう",
+   "label": "Fish Sort Puzzle:フィッシュソート泡を消そう",
+   "rank": null
+  },
+  {
+   "value": "Colony Flow!",
+   "label": "Colony Flow!",
+   "rank": null
+  },
+  {
+   "value": "Wool Connect：毛糸パズルゲーム",
+   "label": "Wool Connect：毛糸パズルゲーム",
+   "rank": null
+  },
+  {
+   "value": "Foodie Pop!",
+   "label": "Foodie Pop!",
    "rank": null
   },
   {
@@ -911,33 +914,18 @@
    "rank": null
   },
   {
-   "value": "ヤンキーサバイバー",
-   "label": "ヤンキーサバイバー",
+   "value": "Slice Away! - Physics Puzzle",
+   "label": "Slice Away! - Physics Puzzle",
    "rank": null
   },
   {
-   "value": "Colony Flow!",
-   "label": "Colony Flow!",
+   "value": "Sand Blocks: Drop Puzzle",
+   "label": "Sand Blocks: Drop Puzzle",
    "rank": null
   },
   {
-   "value": "Foodie Pop!",
-   "label": "Foodie Pop!",
-   "rank": null
-  },
-  {
-   "value": "Sandy Bus: Masterpiece",
-   "label": "Sandy Bus: Masterpiece",
-   "rank": null
-  },
-  {
-   "value": "Sort Streak: Color Puzzle",
-   "label": "Sort Streak: Color Puzzle",
-   "rank": null
-  },
-  {
-   "value": "マージバブル (Merge Bubbles)：ワードゲーム",
-   "label": "マージバブル (Merge Bubbles)：ワードゲーム",
+   "value": "TopTop(トップトップ): サクッと遊んで、パッと友達",
+   "label": "TopTop(トップトップ): サクッと遊んで、パッと友達",
    "rank": null
   },
   {
@@ -946,8 +934,13 @@
    "rank": null
   },
   {
-   "value": "TopTop(トップトップ): サクッと遊んで、パッと友達",
-   "label": "TopTop(トップトップ): サクッと遊んで、パッと友達",
+   "value": "リング回転 (Rotate Rings)",
+   "label": "リング回転 (Rotate Rings)",
+   "rank": null
+  },
+  {
+   "value": "ヤンキーサバイバー",
+   "label": "ヤンキーサバイバー",
    "rank": null
   },
   {
@@ -961,23 +954,13 @@
    "rank": null
   },
   {
-   "value": "Wool Connect：毛糸パズルゲーム",
-   "label": "Wool Connect：毛糸パズルゲーム",
+   "value": "Warline: スナイパー",
+   "label": "Warline: スナイパー",
    "rank": null
   },
   {
-   "value": "リング回転 (Rotate Rings)",
-   "label": "リング回転 (Rotate Rings)",
-   "rank": null
-  },
-  {
-   "value": "MONSTER HUNTER RISE NETFLIX",
-   "label": "MONSTER HUNTER RISE NETFLIX",
-   "rank": null
-  },
-  {
-   "value": "高校野球マネジメント",
-   "label": "高校野球マネジメント",
+   "value": "Sort Streak: Color Puzzle",
+   "label": "Sort Streak: Color Puzzle",
    "rank": null
   },
   {
@@ -986,23 +969,8 @@
    "rank": null
   },
   {
-   "value": "Warline: スナイパー",
-   "label": "Warline: スナイパー",
-   "rank": null
-  },
-  {
-   "value": "トラベルソート：カラー＆マッチ (Travel Sort)",
-   "label": "トラベルソート：カラー＆マッチ (Travel Sort)",
-   "rank": null
-  },
-  {
    "value": "[777Real]スマスロ リコリス・リコイル",
    "label": "[777Real]スマスロ リコリス・リコイル",
-   "rank": null
-  },
-  {
-   "value": "Cube Land Puzzle Game",
-   "label": "Cube Land Puzzle Game",
    "rank": null
   },
   {
@@ -1016,18 +984,8 @@
    "rank": null
   },
   {
-   "value": "Search It - Hidden Objects",
-   "label": "Search It - Hidden Objects",
-   "rank": null
-  },
-  {
-   "value": "Pokémon Champions",
-   "label": "Pokémon Champions",
-   "rank": null
-  },
-  {
-   "value": "Tether Up! - ロープで登る協力ゲーム",
-   "label": "Tether Up! - ロープで登る協力ゲーム",
+   "value": "Cube Land Puzzle Game",
+   "label": "Cube Land Puzzle Game",
    "rank": null
   },
   {
@@ -1036,28 +994,18 @@
    "rank": null
   },
   {
-   "value": "インフィニティニキ",
-   "label": "インフィニティニキ",
+   "value": "Search It - Hidden Objects",
+   "label": "Search It - Hidden Objects",
    "rank": null
   },
   {
-   "value": "Color Puzzle Jam - バスゲーム 車のジャム",
-   "label": "Color Puzzle Jam - バスゲーム 車のジャム",
+   "value": "Tether Up! - ロープで登る協力ゲーム",
+   "label": "Tether Up! - ロープで登る協力ゲーム",
    "rank": null
   },
   {
-   "value": "Easy Drum - Real Music Drum",
-   "label": "Easy Drum - Real Music Drum",
-   "rank": null
-  },
-  {
-   "value": "ヴィータ麻雀(Vita Mahjong)",
-   "label": "ヴィータ麻雀(Vita Mahjong)",
-   "rank": null
-  },
-  {
-   "value": "脱出ゲーム 星空ATM",
-   "label": "脱出ゲーム 星空ATM",
+   "value": "Pokémon Champions",
+   "label": "Pokémon Champions",
    "rank": null
   },
   {
@@ -1066,8 +1014,13 @@
    "rank": null
   },
   {
-   "value": "Slice Away! - Physics Puzzle",
-   "label": "Slice Away! - Physics Puzzle",
+   "value": "まちかどマート | コンビニ経営ゲーム",
+   "label": "まちかどマート | コンビニ経営ゲーム",
+   "rank": null
+  },
+  {
+   "value": "ポリスチーフ",
+   "label": "ポリスチーフ",
    "rank": null
   },
   {
@@ -1076,23 +1029,58 @@
    "rank": null
   },
   {
-   "value": "Royal Smash! - Physics Puzzle",
-   "label": "Royal Smash! - Physics Puzzle",
+   "value": "Cozy Repair",
+   "label": "Cozy Repair",
    "rank": null
   },
   {
-   "value": "巡回中！即タイホ！",
-   "label": "巡回中！即タイホ！",
+   "value": "BLEACH Mirrors High【ミラハイ】",
+   "label": "BLEACH Mirrors High【ミラハイ】",
    "rank": null
   },
   {
-   "value": "Fill Sand: Block Puzzle",
-   "label": "Fill Sand: Block Puzzle",
+   "value": "Color Puzzle Jam - バスゲーム 車のジャム",
+   "label": "Color Puzzle Jam - バスゲーム 車のジャム",
+   "rank": null
+  },
+  {
+   "value": "ヴィータ麻雀(Vita Mahjong)",
+   "label": "ヴィータ麻雀(Vita Mahjong)",
+   "rank": null
+  },
+  {
+   "value": "トラベルソート：カラー＆マッチ (Travel Sort)",
+   "label": "トラベルソート：カラー＆マッチ (Travel Sort)",
    "rank": null
   },
   {
    "value": "Yarn Fever! 毛糸を外すパズルゲーム",
    "label": "Yarn Fever! 毛糸を外すパズルゲーム",
+   "rank": null
+  },
+  {
+   "value": "Jigsort™: Solitaire",
+   "label": "Jigsort™: Solitaire",
+   "rank": null
+  },
+  {
+   "value": "ネジ3Dパズル：ピンを外すゲーム",
+   "label": "ネジ3Dパズル：ピンを外すゲーム",
+   "rank": null
+  },
+  {
+   "value": "Royal Smash! - Physics Puzzle",
+   "label": "Royal Smash! - Physics Puzzle",
+   "rank": null
+  },
+  {
+   "value": "MONSTER HUNTER RISE NETFLIX",
+   "label": "MONSTER HUNTER RISE NETFLIX",
+   "rank": null
+  },
+  {
+   "value": "Fill Sand: Block Puzzle",
+   "label": "Fill Sand: Block Puzzle",
    "rank": null
   }
  ],
@@ -1101,14 +1089,14 @@
    "value": "うたわれLF",
    "label": "うたわれるもの ロストフラグ",
    "since": "2026-09-02",
-   "days": 93,
+   "days": 94,
    "reason": "検索結果に本タイトルが無い（スマホで読むうたわれるもの vol.03, アナザーエデン 時空を超える猫, オトギフロンティア）"
   },
   {
    "value": "STAR DIVE",
    "label": "モンギル：STAR DIVE",
    "since": "2026-09-02",
-   "days": 93,
+   "days": 94,
    "reason": "ストアに終了告知（サービス終了）"
   }
  ],
@@ -1189,7 +1177,7 @@
   "アサルトリリィ": 0,
   "アズールレーン": 0,
   "アリスギア": 0,
-  "うたわれLF": 93,
+  "うたわれLF": 94,
   "ウマ娘": 0,
   "おねがい社長！": 0,
   "カゲマス": 0,
@@ -1219,7 +1207,7 @@
   "崩壊3rd": 0,
   "無期迷途": 0,
   "鳴潮": 0,
-  "STAR DIVE": 93,
+  "STAR DIVE": 94,
   "Gジェネ ET": 0,
   "七つの大罪：Origin": 0,
   "アークナイツ：エンドフィールド": 0,
@@ -1229,7 +1217,7 @@
   {
    "value": "コンパス",
    "alive": true,
-   "rank": 22,
+   "rank": 42,
    "reason": ""
   },
   {
@@ -1253,13 +1241,13 @@
   {
    "value": "Call of Duty",
    "alive": true,
-   "rank": 135,
+   "rank": 156,
    "reason": ""
   },
   {
    "value": "DQウォーク",
    "alive": true,
-   "rank": 43,
+   "rank": 32,
    "reason": ""
   },
   {
@@ -1277,7 +1265,7 @@
   {
    "value": "Fate/GO",
    "alive": true,
-   "rank": 12,
+   "rank": 10,
    "reason": ""
   },
   {
@@ -1289,31 +1277,31 @@
   {
    "value": "Master Duel",
    "alive": true,
-   "rank": 57,
+   "rank": 110,
    "reason": ""
   },
   {
    "value": "NIKKE",
    "alive": true,
-   "rank": 50,
+   "rank": 41,
    "reason": ""
   },
   {
    "value": "Pokémon Trading Card Game Pocket",
    "alive": true,
-   "rank": 24,
+   "rank": 25,
    "reason": ""
   },
   {
    "value": "Pokémon GO",
    "alive": true,
-   "rank": 6,
+   "rank": 11,
    "reason": ""
   },
   {
    "value": "PokémonMaster",
    "alive": true,
-   "rank": 58,
+   "rank": 137,
    "reason": ""
   },
   {
@@ -1325,7 +1313,7 @@
   {
    "value": "PUBG",
    "alive": true,
-   "rank": 189,
+   "rank": null,
    "reason": ""
   },
   {
@@ -1355,7 +1343,7 @@
   {
    "value": "ウマ娘",
    "alive": true,
-   "rank": 26,
+   "rank": 23,
    "reason": ""
   },
   {
@@ -1373,7 +1361,7 @@
   {
    "value": "グラクロ",
    "alive": true,
-   "rank": 38,
+   "rank": 48,
    "reason": ""
   },
   {
@@ -1391,7 +1379,7 @@
   {
    "value": "ゼンレスゾーンゼロ",
    "alive": true,
-   "rank": 194,
+   "rank": 163,
    "reason": ""
   },
   {
@@ -1403,7 +1391,7 @@
   {
    "value": "ツムツム",
    "alive": true,
-   "rank": 46,
+   "rank": 38,
    "reason": ""
   },
   {
@@ -1427,13 +1415,13 @@
   {
    "value": "プリコネR",
    "alive": true,
-   "rank": null,
+   "rank": 200,
    "reason": ""
   },
   {
    "value": "ブルーアーカイブ",
    "alive": true,
-   "rank": 112,
+   "rank": 132,
    "reason": ""
   },
   {
@@ -1445,13 +1433,13 @@
   {
    "value": "ヘブバン",
    "alive": true,
-   "rank": 52,
+   "rank": 107,
    "reason": ""
   },
   {
    "value": "まおりゅう",
    "alive": true,
-   "rank": 145,
+   "rank": 173,
    "reason": ""
   },
   {
@@ -1487,13 +1475,13 @@
   {
    "value": "原神",
    "alive": true,
-   "rank": 128,
+   "rank": 134,
    "reason": ""
   },
   {
    "value": "荒野行動",
    "alive": true,
-   "rank": 47,
+   "rank": 50,
    "reason": ""
   },
   {
@@ -1511,7 +1499,7 @@
   {
    "value": "崩壊：スターレイル",
    "alive": true,
-   "rank": 31,
+   "rank": 28,
    "reason": ""
   },
   {
@@ -1541,7 +1529,7 @@
   {
    "value": "Gジェネ ET",
    "alive": true,
-   "rank": null,
+   "rank": 119,
    "reason": ""
   },
   {
@@ -1553,7 +1541,7 @@
   {
    "value": "アークナイツ：エンドフィールド",
    "alive": true,
-   "rank": 171,
+   "rank": 196,
    "reason": ""
   }
  ]
