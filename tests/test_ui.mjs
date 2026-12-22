@@ -276,7 +276,7 @@ console.log('⑦ 全体監査で見つけた欠陥');
   const cand = ctx.rankCandidates();
   check(cand[0] === '手動の新作', '手動で追加したタイトルがランキング候補の先頭に来る');
   check(!cand.includes(first), `プレイ中から外したタイトル（${first}）はランキング候補に入らない`);
-  const playing = ctx.effectivePlaying().map(g => g.value);
+  const playing = ctx.effectivePlaying().filter(g => !g.ended).map(g => g.value);   // 終了発表済みは対象外
   check(playing.every(v => cand.includes(v)), `プレイ中の全タイトルが候補に入る（${playing.length}本）`);
   check(cand.length <= ctx.RANK_LIMIT, `候補数が上限（${ctx.RANK_LIMIT}本）に収まる`);
   ctx.resetPlayingOverrides();
@@ -452,6 +452,18 @@ console.log('⑧ 見た目の土台');
   check(/button\{min-height:32px/.test(html), 'ボタンの高さが32px以上（削除ボタンの押し間違い対策）');
   check(/body\{font-variant-numeric:tabular-nums\}/.test(html), '数字の桁がそろう（tabular-nums）');
   check(/prefers-reduced-motion/.test(html), '動きを減らす設定に対応している');
+}
+
+// ── ⑪ 画質と軽さ ──────────────────────────────────────────
+console.log('⑪ 画質と軽さ');
+{
+  const i = html.indexOf('//   CANVAS COSMOS'), sky = html.slice(i, html.indexOf('GAME OCCULT DATABASE', i));
+  check(!/requestAnimationFrame|setInterval/.test(sky), '星空を毎フレーム描き直していない（待機中のCPUの半分以上を使っていた）');
+  check(/devicePixelRatio\|\|1,3/.test(sky), '星空を iPhone の解像度（3倍）で描く');
+  check(!/@keyframes[^}]*background-position/.test(html), '毎フレーム塗り直しになる動きを使っていない');
+  check(/fonts\.googleapis\.com\/css2[^>]*crossorigin media="print"/.test(html), '書体が表示を待たせず、オフライン用に保存できる');
+  check(ctx.CARD_MAX_PX <= 16777216, '保存画像が iPhone の上限（約1677万画素）を超えない');
+  check([95, 85, 72, 0].every(v => vm.runInContext(`verdictOf(${v}).label`, ctx)), '点数の判定を画面と保存画像で共用している');
 }
 
 console.log(failures === 0 ? '\n✅ 全テストパス' : `\n❌ ${failures}件の不一致`);
