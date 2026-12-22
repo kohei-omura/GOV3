@@ -30,6 +30,11 @@ input[type="checkbox"]{width:18px;height:18px}
 /* .rst-btn は幅100%。横並び（flex:none）に置いたときに入力欄を潰したり画面外へ出たりしないよう、
    幅を中身に合わせる（追加ボタン・保存ボタンで実際に起きていた） */
 .rst-btn[style*="flex:none"]{width:auto}
+/* 副題が「オカルト情／報 融合」のように単語の途中で折れないようにする */
+.hdr-sub span{display:inline-block}
+/* 押した瞬間が分かるように */
+button:active:not(:disabled){filter:brightness(1.18);transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){button:active{transform:none!important}}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Serif JP',serif;background:var(--void);color:var(--text);min-height:100vh;overflow-x:hidden}
 .bg-nebula{position:fixed;inset:0;pointer-events:none;z-index:0;background:
@@ -249,7 +254,7 @@ canvas#cosmos{position:fixed;inset:0;pointer-events:none;z-index:0}
 <header class="hdr">
   <span class="hdr-sigil">🔮</span>
   <h1>GACHA ORACLE<br><span style="font-size:.52em;letter-spacing:.32em;opacity:.8">霊眼統合占術システム</span></h1>
-  <p class="hdr-sub">by クトちゃん — 全占術 × オカルト情報 融合</p>
+  <p class="hdr-sub"><span>by クトちゃん</span> — <span>全占術 × オカルト情報 融合</span></p>
   <div class="hdr-tags">
     <span class="hdr-tag">西洋占星術</span><span class="hdr-tag">九星気学</span><span class="hdr-tag">四柱推命</span>
     <span class="hdr-tag">月齢計算</span><span class="hdr-tag">タロット</span><span class="hdr-tag">数秘術</span>
