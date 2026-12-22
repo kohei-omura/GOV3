@@ -3,7 +3,7 @@
    - アプリシェルをキャッシュしてオフライン動作
    - 更新時は CACHE_VERSION を上げると自動入れ替え
    ═══════════════════════════════════════════════ */
-const CACHE_VERSION = 'gacha-oracle-v18';
+const CACHE_VERSION = 'gacha-oracle-v19';
 const APP_SHELL = [
   './',
   './index.html',

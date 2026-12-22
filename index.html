@@ -13,11 +13,15 @@
 <meta name="apple-mobile-web-app-title" content="GACHA ORACLE">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<!-- 書体は画面の表示を待たせずに読む。crossorigin が無いと Service Worker が保存できず、毎回取り直しになる -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Noto+Serif+JP:wght@300;400;700&display=swap" crossorigin media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Noto+Serif+JP:wght@300;400;700&display=swap"></noscript>
 <style>
 :root {
   --void:#07040E;--deep:#0F0820;--well:#160C2E;--rim:rgba(255,255,255,.07);
-  --glass:rgba(255,255,255,.034);--gold:#C9A84C;--gold-l:#EDD070;--gold-d:#7A5518;
+  --gold:#C9A84C;--gold-l:#EDD070;--gold-d:#7A5518;
   --iris:#8B5CF6;--iris-l:#A78BFA;--rose:#E05585;--ice:#38BDF8;--green:#34D399;
   --text:#EDE6F5;--muted:#8E81AA;--danger:#F87171;--r:18px;
 }
@@ -43,7 +47,16 @@ body{font-family:'Noto Serif JP',serif;background:var(--void);color:var(--text);
   radial-gradient(ellipse 35% 35% at 55% 40%,rgba(139,92,246,.07) 0%,transparent 50%)}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.22;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-canvas#cosmos{position:fixed;inset:0;pointer-events:none;z-index:0}
+canvas.cosmos{position:fixed;top:0;left:0;pointer-events:none;z-index:0}
+/* 明滅は透明度だけを動かす。描き直しが無いので、高解像度でも電池を使わない */
+canvas.tw1{animation:twinkle 5s ease-in-out infinite alternate}
+canvas.tw2{animation:twinkle 7.5s -3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15}to{opacity:1}}
+.meteor{position:fixed;top:12%;left:70%;width:150px;height:1.5px;z-index:0;pointer-events:none;opacity:0;border-radius:2px;
+  background:linear-gradient(90deg,#fff,rgba(196,181,253,.55),transparent);animation:meteor 11s 3s linear infinite}
+@keyframes meteor{0%{opacity:0;transform:rotate(-28deg) translateX(0)}1%{opacity:.9}
+  7%,100%{opacity:0;transform:rotate(-28deg) translateX(-340px)}}
+@media (prefers-reduced-motion:reduce){canvas.cosmos,.meteor,.hdr-sigil,.oracle-btn::before{animation:none!important}}
 .wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 18px 100px}
 .hdr{text-align:center;padding:72px 0 52px;animation:riseIn 1.2s cubic-bezier(.16,1,.3,1) both}
 .hdr-sigil{font-size:3.4rem;display:block;margin-bottom:18px;filter:drop-shadow(0 0 28px rgba(201,168,76,.75));animation:float 4s ease-in-out infinite}
@@ -56,8 +69,10 @@ canvas#cosmos{position:fixed;inset:0;pointer-events:none;z-index:0}
 .hdr-tags{margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .hdr-tag{font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.18em;color:var(--gold);
   border:1px solid rgba(201,168,76,.25);border-radius:20px;padding:4px 12px;text-transform:uppercase;background:rgba(201,168,76,.06)}
-.glass{background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border:1px solid var(--rim);border-radius:var(--r);padding:36px;margin-bottom:18px;
+/* 以前は半透明＋ぼかしで、星が文字の上に白い点として重なり、ぼかしの計算も重かった */
+.glass{background:linear-gradient(165deg,rgba(35,26,58,.94),rgba(21,15,37,.95) 55%,rgba(24,17,40,.95));
+  box-shadow:0 14px 40px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);border-radius:var(--r);padding:36px;margin-bottom:18px;
   position:relative;overflow:hidden;animation:riseIn .8s cubic-bezier(.16,1,.3,1) both}
 .glass::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
   background:linear-gradient(90deg,transparent 0%,var(--iris-l) 30%,var(--gold) 60%,var(--rose) 85%,transparent 100%);opacity:.55}
@@ -78,14 +93,16 @@ canvas#cosmos{position:fixed;inset:0;pointer-events:none;z-index:0}
   box-shadow:0 0 0 3px rgba(201,168,76,.13),inset 0 0 18px rgba(201,168,76,.04)}
 .field select option{background:#150A30}
 .oracle-btn{width:100%;padding:20px;margin-top:28px;
-  background:linear-gradient(135deg,#3B1E8A,#6D28D9,#8B5CF6);background-size:200% 200%;
-  animation:gradShift 4s ease infinite;border:1px solid rgba(139,92,246,.45);border-radius:14px;
+  background:#5B21B6;isolation:isolate;border:1px solid rgba(139,92,246,.45);border-radius:14px;
   color:#fff;font-family:'Cinzel',serif;font-size:1rem;font-weight:600;letter-spacing:.2em;
   cursor:pointer;position:relative;overflow:hidden;transition:transform .14s,box-shadow .3s;
   box-shadow:0 0 30px rgba(139,92,246,.25)}
 .oracle-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.09),transparent);pointer-events:none}
 .oracle-btn:hover{transform:translateY(-2px);box-shadow:0 10px 48px rgba(139,92,246,.5),0 0 60px rgba(201,168,76,.12)}
-@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* 色の流れは、広い帯を横に動かして作る（背景位置を動かすと毎フレーム塗り直しになる） */
+.oracle-btn::before{content:'';position:absolute;inset:0 -100% 0 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(120deg,#3B1E8A,#6D28D9 45%,#8B5CF6 75%,#6D28D9);animation:gradShift 4s ease-in-out infinite alternate}
+@keyframes gradShift{to{transform:translateX(-50%)}}
 .loading-wrap{display:none;text-align:center;padding:64px 20px}
 .loading-wrap.show{display:block}
 .orb-ring{width:86px;height:86px;margin:0 auto 28px;position:relative}
@@ -110,7 +127,8 @@ canvas#cosmos{position:fixed;inset:0;pointer-events:none;z-index:0}
 .verdict-badge{display:inline-block;font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.14em;padding:8px 26px;border-radius:40px;border:1px solid;margin-bottom:16px}
 .game-title-disp{font-size:1.1rem;font-weight:700;margin-bottom:5px}
 .target-disp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--gold)}
-.lunar-chip{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:40px;padding:8px 18px;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.lunar-chip{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:9px 18px;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.lunar-chip>*{white-space:nowrap}   /* 「十三／夜」のように途中で折れないように */
 .lunar-chip .lc-name{color:var(--text);font-weight:700}
 .times-heading{font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.22em;color:var(--gold);text-align:center;margin:32px 0 16px;text-transform:uppercase}
 .tc{border-radius:var(--r);padding:20px 22px;margin-bottom:12px;border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden;transition:transform .22s,box-shadow .22s}
@@ -118,7 +136,8 @@ canvas#cosmos{position:fixed;inset:0;pointer-events:none;z-index:0}
 .tc.r1{background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(139,92,246,.08));border-color:rgba(201,168,76,.38);box-shadow:0 0 32px rgba(201,168,76,.10)}
 .tc.r2{background:linear-gradient(135deg,rgba(139,92,246,.11),rgba(56,189,248,.06));border-color:rgba(139,92,246,.25)}
 .tc.r3{background:linear-gradient(135deg,rgba(224,85,133,.09),rgba(139,92,246,.06));border-color:rgba(224,85,133,.2)}
-.tc.rlo{background:rgba(255,255,255,.03)}
+.tc.rlo{background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.015))}
+.tc.r1,.tc.r2,.tc.r3,.tc.rlo{background-color:rgba(22,16,38,.95)}
 .tc.expired{opacity:.4;filter:grayscale(.6);pointer-events:none}
 .tc-top{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .tc-rank-num{font-family:'Cinzel',serif;font-size:.66rem;color:var(--muted);letter-spacing:.1em;position:absolute;top:16px;right:16px}
@@ -247,7 +266,7 @@ canvas#cosmos{position:fixed;inset:0;pointer-events:none;z-index:0}
 </style>
 </head>
 <body>
-<canvas id="cosmos"></canvas>
+<canvas id="cosmos" class="cosmos"></canvas>
 <div class="bg-nebula"></div>
 <div class="grain"></div>
 <div class="wrap">
@@ -1175,82 +1194,45 @@ var getDayPillar   = _memoByDay(function(d){return _raw_getDayPillar(d);});
 //   CANVAS COSMOS
 // ═══════════════════════════════════════════════════
 try{(function(){
-  const cv=document.getElementById('cosmos'),ctx=cv?cv.getContext('2d',{alpha:true}):null;
-  if(!cv||!ctx)return;
-  // ── 省電力対応 ──
-  //  ・prefers-reduced-motion なら静止した星空を1度だけ描いて終了
-  //  ・タブが隠れている / 画面外にある間は rAF も流れ星生成も完全に止める
-  //    （従来は setInterval と requestAnimationFrame を常時回し続けており、
-  //      PWAをバックグラウンドに置くだけでバッテリーを消費していた）
-  const reduce=(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  let W,H,stars=[],shoots=[],rafId=0,lastShoot=0,running=false;
-  const DPR=Math.min(window.devicePixelRatio||1,2);
-  function resize(){
-    W=window.innerWidth;H=window.innerHeight;
-    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-    cv.style.width=W+'px';cv.style.height=H+'px';
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-  }
-  let resizeTimer=0;
-  window.addEventListener('resize',function(){
-    clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,150);   // リサイズ中の再描画を間引く
+  const base=document.getElementById('cosmos');
+  if(!base||!base.getContext||!base.getContext('2d'))return;
+  // 星空は最初に1度だけ、端末の解像度（最大3倍）で描く。明滅と流れ星は CSS に任せる。
+  // 以前は毎秒30回すべて描き直していて、何もしていない間のCPUの半分以上を使っていた。
+  // そのため解像度も2倍までに抑えており、iPhone では星がにじんでいた。
+  const layers=[base];
+  ['tw1','tw2'].forEach(function(c){const e=document.createElement('canvas');e.className='cosmos '+c;base.after(e);layers.push(e);});
+  const meteor=document.createElement('div');meteor.className='meteor';base.after(meteor);
+  const TINT=['255,255,255','255,255,255','255,255,255','214,200,255','255,232,176','190,226,255'], TAU=Math.PI*2;
+  const stars=Array.from({length:260},function(_,i){
+    const m=Math.pow(Math.random(),3);                       // 明るい星ほど少なくする
+    return{x:Math.random(),y:Math.random(),r:.28+m*1.15,a:.3+m*.7,c:TINT[i%TINT.length],l:i%3};
   });
-  resize();
-  // 星の数は画面サイズに比例（小さな端末で無駄に描かない）
-  const STAR_N=Math.max(90,Math.min(220,Math.round(W*H/9000)));
-  for(let i=0;i<STAR_N;i++) stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.2,a:Math.random(),da:(Math.random()-.5)*.006});
-  // 星は明るさを8段階にまとめ、段階ごとに1回だけ塗る。
-  // 以前は星1つごとに beginPath→fill し、色文字列も毎回作っていたため、
-  // 200個超の星で毎フレーム200回以上の描画命令が走っていた（スマホで最も重い処理だった）。
-  const BUCKETS=8, TAU=Math.PI*2;
-  const BUCKET_FILL=Array.from({length:BUCKETS},(_,i)=>'rgba(255,255,255,'+(0.08+0.92*(i+0.5)/BUCKETS).toFixed(3)+')');
-  function drawStars(){
-    for(let b=0;b<BUCKETS;b++){
-      ctx.beginPath();
-      let any=false;
-      for(let i=0;i<stars.length;i++){
-        const s=stars[i];
-        const a=s.a<.08?.08:(s.a>1?1:s.a);
-        if(Math.min(BUCKETS-1,Math.floor((a-.08)/.92*BUCKETS))!==b)continue;
+  let W=0,H=0;
+  function draw(){
+    const w=window.innerWidth,h=window.innerHeight;
+    // 高さが縮むだけ（アドレスバーやキーボードの出入り）なら描き直さない
+    if(w===W&&h<=H)return;
+    W=w;H=h;
+    const D=Math.min(window.devicePixelRatio||1,3,Math.sqrt(6e6/(W*H)));
+    const n=Math.max(90,Math.min(stars.length,Math.round(W*H/2600)));
+    layers.forEach(function(cv,k){
+      cv.width=Math.round(W*D);cv.height=Math.round(H*D);cv.style.width=W+'px';cv.style.height=H+'px';
+      const ctx=cv.getContext('2d');ctx.scale(D,D);
+      for(let i=0;i<n;i++){
+        const s=stars[i];if(s.l!==k)continue;
         const x=s.x*W,y=s.y*H;
-        ctx.moveTo(x+s.r,y);ctx.arc(x,y,s.r,0,TAU);any=true;
+        if(s.r>.85){                                         // 明るい星だけ、やわらかい光をまとわせる
+          const g=ctx.createRadialGradient(x,y,0,x,y,s.r*5);
+          g.addColorStop(0,'rgba('+s.c+',.34)');g.addColorStop(1,'rgba('+s.c+',0)');
+          ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,s.r*5,0,TAU);ctx.fill();
+        }
+        ctx.fillStyle='rgba('+s.c+','+s.a.toFixed(2)+')';ctx.beginPath();ctx.arc(x,y,s.r,0,TAU);ctx.fill();
       }
-      if(any){ctx.fillStyle=BUCKET_FILL[b];ctx.fill();}
-    }
+    });
   }
-  function addShoot(){shoots.push({x:Math.random()*W,y:Math.random()*H*.4,angle:-25+Math.random()*20,len:0,maxLen:80+Math.random()*120,speed:6+Math.random()*6,alpha:1});}
-  let lastFrame=0;
-  const FRAME_MS=1000/30;
-  function frame(ts){
-    if(ts-lastFrame<FRAME_MS){rafId=requestAnimationFrame(frame);return;}
-    const step=Math.min(3,(ts-lastFrame)/(1000/60)||1);   // 60fps基準の進み量（間引いても速さは変えない）
-    lastFrame=ts;
-    ctx.clearRect(0,0,W,H);
-    for(let i=0;i<stars.length;i++){const s=stars[i];s.a+=s.da*step;if(s.a<.08||s.a>1)s.da*=-1;}
-    drawStars();
-    if(ts-lastShoot>3500){lastShoot=ts;addShoot();}
-    for(let i=shoots.length-1;i>=0;i--){
-      const s=shoots[i];
-      s.len+=s.speed*step;s.alpha=Math.max(0,1-s.len/s.maxLen);
-      if(s.alpha<=0){shoots.splice(i,1);continue;}
-      ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle*Math.PI/180);
-      const g=ctx.createLinearGradient(0,0,s.len,0);
-      g.addColorStop(0,'transparent');g.addColorStop(.3,'rgba(255,255,255,'+(s.alpha*.6)+')');g.addColorStop(1,'transparent');
-      ctx.strokeStyle=g;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(s.len,0);ctx.stroke();ctx.restore();
-    }
-    rafId=requestAnimationFrame(frame);
-  }
-  function start(){
-    if(running||reduce)return;
-    running=true;lastShoot=0;rafId=requestAnimationFrame(frame);
-  }
-  function stop(){
-    if(!running)return;
-    running=false;cancelAnimationFrame(rafId);rafId=0;
-  }
-  if(reduce){ ctx.clearRect(0,0,W,H); drawStars(); return; }
-  document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
-  if(!document.hidden)start();
+  let timer=0;
+  window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(draw,150);});
+  draw();
 })();}catch(e){console.warn('cosmos init error',e);}
 
 // ═══════════════════════════════════════════════════
@@ -2928,6 +2910,10 @@ function clearBreakdownCache(){
   try{SS.remove('gachaOracle_breakdown');}catch(e){}
   const b=document.getElementById('bd-cache-banner');if(b)b.remove();
 }
+/* 点数 → 吉凶の判定（画面と保存画像で共用） */
+const VERDICTS=[{min:90,label:'大吉 ✦ 最強開運',color:'#EDD070',borderColor:'rgba(237,208,112,.45)'},{min:80,label:'中吉 ✦ 好運気',color:'#A78BFA',borderColor:'rgba(167,139,250,.4)'},{min:70,label:'吉 ✦ 良き流れ',color:'#34D399',borderColor:'rgba(52,211,153,.35)'},{min:60,label:'小吉 ✦ 安定',color:'#38BDF8',borderColor:'rgba(56,189,248,.3)'},{min:0,label:'末吉 ✦ 慎重に',color:'#94A3B8',borderColor:'rgba(148,163,184,.25)'}];
+function verdictOf(score){return VERDICTS.find(function(v){return score>=v.min;})||VERDICTS[VERDICTS.length-1];}
+
 function displayResult(result){
   // ① 鑑定結果の上に「今日引くべきゲーム TOP5」を出す（既存の描画は不変）
   const{score,gameTitle,targetName,gachaTitle,gachaDeadline,gachaDeadlineTime,luckyTimes,divinations,actions,moonPhase,kyusei,dayKyusei,tarot,rokuyo,pulls,ziwei,pickupCalc,scoreBreakdown}=result;
@@ -2944,8 +2930,7 @@ function displayResult(result){
   // v3.1 占った時点の激アツ帯を保存（記録時の照合に使う）
   try{ saveHotPlan(gameTitle, result, todayHotTimes); }catch(e){}
   _lastHotCtx={score:score,gameTitle:gameTitle,params:{kyusei:result.kyusei,dayKyusei:result.dayKyusei,eto:_inp.eto||null,bloodType:_inp.bloodType||null,zodiac:_inp.zodiac||null,lifePath:result.lifePath?{num:result.lifePath}:null,shichu:result.shichu}};
-  const verdicts=[{min:90,label:'大吉 ✦ 最強開運',color:'#EDD070',borderColor:'rgba(237,208,112,.45)'},{min:80,label:'中吉 ✦ 好運気',color:'#A78BFA',borderColor:'rgba(167,139,250,.4)'},{min:70,label:'吉 ✦ 良き流れ',color:'#34D399',borderColor:'rgba(52,211,153,.35)'},{min:60,label:'小吉 ✦ 安定',color:'#38BDF8',borderColor:'rgba(56,189,248,.3)'},{min:0,label:'末吉 ✦ 慎重に',color:'#94A3B8',borderColor:'rgba(148,163,184,.25)'}];
-  const verd=verdicts.find(v=>score>=v.min)||verdicts[verdicts.length-1];
+  const verd=verdictOf(score);
   const C=2*Math.PI*72,arc=C*(score/100),gap=C-arc;
   const stopColor1=score>=80?'#A78BFA':'#38BDF8';
   const _hGachaTitle=gachaTitle?'<div style="font-size:.82rem;color:var(--iris-l);margin:4px 0">📋 '+esc(gachaTitle)+'</div>':'';
@@ -3407,7 +3392,6 @@ function displayResult(result){
 // ═══════════════════════════════════════════════════
 // 配布ヘルパー: iOSでも確実に保存できるよう「共有シート→a[download]→新規タブ」の順で同期実行
 function _toast(msg){try{var t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:50%;bottom:32px;transform:translateX(-50%);max-width:88%;text-align:center;background:rgba(20,12,40,.96);color:#EDE6F5;border:1px solid rgba(201,168,76,.4);border-radius:12px;padding:10px 18px;font-size:.8rem;z-index:99999;box-shadow:0 8px 30px rgba(0,0,0,.5)';document.body.appendChild(t);setTimeout(function(){t.style.transition='opacity .4s';t.style.opacity='0';setTimeout(function(){t.remove();},400);},2400);}catch(e){}}
-function _dataUrlToBlob(u){var parts=u.split(','),mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/png',bin=atob(parts[1]),len=bin.length,arr=new Uint8Array(len);for(var i=0;i<len;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime});}
 /* 戻り値は「保存できたか」。共有画面で取り消したときは false */
 function _shareOrSave(blob,filename,title){
   var file=null;try{file=new File([blob],filename,{type:blob.type});}catch(e){}
@@ -3416,99 +3400,178 @@ function _shareOrSave(blob,filename,title){
   try{var u2=URL.createObjectURL(blob);window.open(u2,'_blank');_toast('保存できない場合は画像を長押しで保存してください');}catch(e){_toast('保存に失敗しました');}
   return Promise.resolve(false);
 }
+/* ═══ 結果の保存画像 ═══
+   アプリと同じ書体・配色の1枚もの。横1080を基準に、最大3倍（横3240px）で描く。
+   iPhone の Safari は1枚約1677万画素を超えると真っ白になるため、総画素で上限を決める。 */
+var CARD_MAX_PX = 16e6;
+function drawResultCard(r, hotTimes) {
+  var W = 1080, M = 60, IN = W - M * 2;
+  var SERIF = '"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif', LATIN = 'Cinzel,' + SERIF;
+  var cands = r.luckyTimes || [], hots = (hotTimes || []).slice(0, 3);
+  var ky = r.kyou || (r.rekichu && r.rekichu.kyou) || {}, kc = r.kichi || {};
+  var chips = [].concat(
+    (kc.names || []).filter(function (n) { return n !== '大安'; }).map(function (n) { return { t: n, c: '#C4B5FD', b: '139,92,246' }; }),
+    (ky.names || []).map(function (n) {
+      var pn = ((KYOU.META[n] || {}).penalty) || 0;
+      return { t: n, c: pn <= -8 ? '#FCA5A5' : pn < 0 ? '#FBBF24' : '#C4B5FD', b: pn <= -8 ? '248,113,113' : pn < 0 ? '251,191,36' : '139,92,246' };
+    }));
+  var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  var font = function (w, px, f) { ctx.font = w + ' ' + px + 'px ' + (f || SERIF); };
+
+  // 暦の札を折り返して、必要な高さを先に求める
+  font(400, 23);
+  var rows = [[]], rw = 0;
+  chips.forEach(function (c) {
+    c.w = ctx.measureText(c.t).width + 40;
+    if (rw + c.w > IN && rows[rows.length - 1].length) { rows.push([]); rw = 0; }
+    rows[rows.length - 1].push(c); rw += c.w + 12;
+  });
+  if (!chips.length) rows = [];
+  var sub = [r.gachaTitle, r.targetName ? '狙い：' + r.targetName : ''].filter(Boolean);
+  var CH = 158, yInfo = 640 + sub.length * 40, yChip = yInfo + 62, yCand = yChip + rows.length * 54 + 66;
+  var yHot = yCand + cands.length * (CH + 16) + 44, H = yHot + (hots.length ? 180 : 0) + 84;
+
+  var D = Math.min(3, Math.sqrt(CARD_MAX_PX / (W * H)));
+  cv.width = Math.floor(W * D); cv.height = Math.floor(H * D);
+  ctx.scale(D, D); ctx.textBaseline = 'alphabetic';
+
+  // 道具
+  var text = function (t, x, y, w, px, col, al, f, max) {
+    t = String(t == null ? '' : t); font(w, px, f); ctx.fillStyle = col; ctx.textAlign = al || 'left';
+    if (max) {
+      while (px > 20 && ctx.measureText(t).width > max) font(w, --px, f);
+      if (ctx.measureText(t).width > max) {
+        var a = Array.from(t);
+        while (a.length > 1 && ctx.measureText(a.join('') + '…').width > max) a.pop();
+        t = a.join('') + '…';
+      }
+    }
+    ctx.fillText(t, x, y);
+    return ctx.measureText(t).width;
+  };
+  var box = function (x, y, w, h, rd) {
+    ctx.beginPath(); ctx.moveTo(x + rd, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rd); ctx.arcTo(x + w, y + h, x, y + h, rd);
+    ctx.arcTo(x, y + h, x, y, rd); ctx.arcTo(x, y, x + w, y, rd); ctx.closePath();
+  };
+  var grad = function (x0, y0, x1, y1, st) {
+    var g = ctx.createLinearGradient(x0, y0, x1, y1);
+    st.forEach(function (c, i) { g.addColorStop(i / (st.length - 1), c); }); return g;
+  };
+  var glow = function (x, y, rd, c) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, rd); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - rd, y - rd, rd * 2, rd * 2);
+  };
+  var GOLD = '#EDD070', TXT = '#EDE6F5', MUTE = '#A99DC2';
+
+  // 背景：夜空と星（毎回同じ並び）
+  ctx.fillStyle = grad(0, 0, 0, H, ['#0A0616', '#130A28', '#0B0718']); ctx.fillRect(0, 0, W, H);
+  glow(170, 150, 640, 'rgba(98,44,190,.34)'); glow(W - 90, H - 260, 680, 'rgba(201,168,76,.13)'); glow(W - 160, 700, 520, 'rgba(56,120,220,.12)');
+  var sd = 20260, rnd = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  for (var i = 0; i < 240; i++) {
+    var sx = rnd() * W, sy = rnd() * H, m = Math.pow(rnd(), 3);
+    if (sx > 150 && sx < W - 150 && sy > 60) m = Math.min(m, .12);   // 文字の並ぶ中央は、ごく淡い星だけにする
+    if (m > .55) glow(sx, sy, 5 + m * 7, 'rgba(214,200,255,.4)');
+    ctx.fillStyle = 'rgba(255,255,255,' + (.2 + m * .7).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(sx, sy, .6 + m * 1.7, 0, 7); ctx.fill();
+  }
+  box(22, 22, W - 44, H - 44, 26); ctx.lineWidth = 1.6; ctx.strokeStyle = grad(0, 0, W, H, ['rgba(167,139,250,.6)', 'rgba(237,208,112,.6)', 'rgba(224,85,133,.45)']); ctx.stroke();
+
+  // 見出し
+  text('GACHA ORACLE', W / 2, 112, 700, 54, grad(300, 0, 780, 0, ['#B79CFF', GOLD, '#F08BAE']), 'center', LATIN);
+  var d = toDate(r._calDate) || new Date();
+  text(d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + '日月火水木金土'[d.getDay()] + '）の鑑定', W / 2, 160, 400, 25, MUTE, 'center');
+
+  // 点数の円
+  var cx = W / 2, cy = 338, R0 = 128, a0 = -Math.PI / 2;
+  glow(cx, cy, 250, 'rgba(201,168,76,.16)');
+  ctx.lineCap = 'round'; ctx.lineWidth = 17; ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.arc(cx, cy, R0, 0, 7); ctx.stroke();
+  ctx.save(); ctx.shadowColor = 'rgba(237,208,112,.45)'; ctx.shadowBlur = 26 * D;
+  ctx.strokeStyle = grad(cx, cy - R0, cx, cy + R0, [GOLD, '#8FBFA8', '#38BDF8']);
+  ctx.beginPath(); ctx.arc(cx, cy, R0, a0, a0 + Math.PI * 2 * Math.max(.01, Math.min(1, r.score / 100))); ctx.stroke(); ctx.restore();
+  text(r.score, cx, cy + 32, 700, 96, grad(0, cy - 40, 0, cy + 40, ['#F7E3A0', '#C9A84C']), 'center', LATIN);
+  text('総合運気', cx, cy + 72, 400, 21, MUTE, 'center');
+  var v = verdictOf(r.score);
+  text(v.label, cx, 530, 700, 31, v.color, 'center');
+  text(r.gameTitle, cx, 600, 700, 46, TXT, 'center', null, IN);
+  sub.forEach(function (t, k) { text(t, cx, 646 + k * 40, 400, 27, k === sub.length - 1 && r.targetName ? GOLD : '#C4B5FD', 'center', null, IN); });
+
+  // 本日の暦
+  var nine = ''; try { nine = getDayKyusei(d).name; } catch (e) {}
+  var rk = r.rokuyo && typeof r.rokuyo === 'object' ? r.rokuyo.name : r.rokuyo, mp = r.moonPhase && r.moonPhase.name;
+  text([rk, mp, nine, getDayPillar(d).pillar ? '日柱 ' + getDayPillar(d).pillar : ''].filter(Boolean).join('　・　'), cx, yInfo + 24, 400, 25, TXT, 'center', null, IN);
+  rows.forEach(function (row, k) {
+    var x = cx - (row.reduce(function (s, c) { return s + c.w + 12; }, -12)) / 2, y = yChip + k * 54;
+    row.forEach(function (c) {
+      box(x, y, c.w, 42, 21); ctx.fillStyle = 'rgba(' + c.b + ',.13)'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(' + c.b + ',.5)'; ctx.stroke();
+      text(c.t, x + c.w / 2, y + 30, 400, 23, c.c, 'center'); x += c.w + 12;
+    });
+  });
+
+  // 候補
+  text('最適ガチャ時刻', cx, yCand - 18, 700, 27, GOLD, 'center');
+  cands.forEach(function (t, k) {
+    var y = yCand + 8 + k * (CH + 16), hue = ['201,168,76', '139,92,246', '224,85,133'][k] || '148,163,184';
+    box(M, y, IN, CH, 20); ctx.fillStyle = 'rgba(20,13,36,.86)'; ctx.fill();
+    ctx.fillStyle = grad(M, y, W - M, y + CH, ['rgba(' + hue + ',.22)', 'rgba(' + hue + ',.04)']); ctx.fill();
+    ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(' + hue + ',.5)'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(M + 58, y + CH / 2, 32, 0, 7); ctx.fillStyle = 'rgba(' + hue + ',.24)'; ctx.fill(); ctx.stroke();
+    text(k + 1, M + 58, y + CH / 2 + 13, 700, 36, k ? TXT : GOLD, 'center', LATIN);
+    text(t.date + '（' + t.weekday + '）　' + (t.rokuyo || ''), M + 116, y + 42, 400, 25, GOLD);
+    text(t.time, M + 116, y + 91, 700, 41, TXT);
+    text('激アツ　' + (t.pinpoint && t.pinpoint.range || t.pinpoint || ''), M + 116, y + 131, 700, 25, '#FB8C8C');
+    text('10連 × ' + t.tenPulls, W - M - 32, y + 62, 700, 31, GOLD, 'right');
+    text('運気 ' + t.score, W - M - 32, y + 101, 400, 24, TXT, 'right');
+    var bw = 200, bx = W - M - 32 - bw;
+    box(bx, y + 118, bw, 7, 3.5); ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.fill();
+    box(bx, y + 118, Math.max(8, bw * Math.min(1, t.score / 100)), 7, 3.5); ctx.fillStyle = 'rgb(' + hue + ')'; ctx.fill();
+  });
+
+  // 本日の激アツ
+  if (hots.length) {
+    text('本日の激アツ時刻', cx, yHot, 700, 27, '#FB8C8C', 'center');
+    var g = 16, w = (IN - g * (hots.length - 1)) / hots.length;
+    hots.forEach(function (t, k) {
+      var x = M + k * (w + g), y = yHot + 24;
+      box(x, y, w, 110, 18); ctx.fillStyle = 'rgba(248,113,113,.1)'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(248,113,113,.4)'; ctx.stroke();
+      text((k + 1) + '位', x + w / 2, y + 40, 400, 22, GOLD, 'center'); text(t.range, x + w / 2, y + 82, 700, 29, TXT, 'center', null, w - 24);
+    });
+  }
+  text('占いはお楽しみです。ガチャの結果はゲーム側の乱数で決まります', cx, H - 50, 400, 20, MUTE, 'center');
+  return cv;
+}
+
+var _cardBusy = false;
 function downloadImage(){
   var r=_lastResult, hotTimes=_lastHotTimes||[];
   if(!r){
     var el=document.getElementById('dl-err');
     if(el){el.style.display='block';setTimeout(function(){el.style.display='none';},3000);}
-    return;
+    return Promise.resolve(false);
   }
-  var DPR=2, HEADER_H=44;
-  var W=1080, H=320+r.luckyTimes.length*210+(hotTimes.length>0?180+hotTimes.length*110:0)+HEADER_H;
-  var cv=document.createElement('canvas');
-  cv.width=W*DPR; cv.height=H*DPR;
-  var ctx=cv.getContext('2d');
-  ctx.scale(DPR,DPR);
-  var bg=ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0,'#07040E');bg.addColorStop(1,'#160C2E');
-  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-  var gb=ctx.createLinearGradient(0,0,W,0);
-  gb.addColorStop(0,'transparent');gb.addColorStop(0.5,'rgba(201,168,76,0.6)');gb.addColorStop(1,'transparent');
-  ctx.fillStyle=gb;ctx.fillRect(0,0,W,3);
-  // 機能C: 画像冒頭の暦ヘッダー（六曜・月齢・九星・日柱／画面ヘッダーと同値）
-  var _nine='';try{_nine=getDayKyusei(toDate(r._calDate)||new Date()).name;}catch(e){}
-  ctx.textAlign='center';ctx.fillStyle='#C9A84C';ctx.font='19px serif';
-  // v3.1 修正：result の実データに合わせて値を取り出す
-  //   rokuyo は {name,icon,...} のオブジェクト、月齢は moonPhase.name、
-  //   日柱は shichu.dayPillar に入っているため、以前の参照名では
-  //   [object Object] や空欄になっていた。
-  var _rk = (r.rokuyo && typeof r.rokuyo === 'object') ? r.rokuyo : null;
-  var _rkName = _rk ? (_rk.name || '') : (typeof r.rokuyo === 'string' ? r.rokuyo : '');
-  var _rkIcon = r.rokuyoIcon || (_rk ? (_rk.icon || '') : '');
-  var _mp = (r.moonPhase && typeof r.moonPhase === 'object') ? r.moonPhase : null;
-  var _mpName = r.moonPhaseName || (_mp ? (_mp.name || _mp.phase || '') : '');
-  var _mpIcon = r.moonPhaseIcon || (_mp ? (_mp.icon || '') : '');
-  var _dp = r.dayPillar || (r.shichu && (r.shichu.dayPillar || r.shichu.day)) || '';
-  var _hdr = [];
-  if (_rkName) _hdr.push(_rkIcon + _rkName);
-  if (_mpName) _hdr.push(_mpIcon + _mpName);
-  if (_nine)   _hdr.push(_nine);
-  if (_dp)     _hdr.push('日柱 ' + _dp);
-  ctx.fillText(_hdr.join('　｜　'),W/2,30);
-  // 吉日（暦注）を2行目に
+  if(_cardBusy)return Promise.resolve(false);
+  _cardBusy=true;
+  // 画面でまだ使っていない文字の書体も読んでおく。通信が無いときは待ちすぎず端末の明朝体で描く
+  var ready=Promise.resolve();
   try{
-    var _kc=(r.kichi&&r.kichi.names)?r.kichi:getKichijitsu(new Date());
-    if(_kc&&_kc.count){
-      ctx.fillStyle=_kc.supreme?'#EDD070':'#C4B5FD';ctx.font='17px serif';
-      ctx.fillText((_kc.supreme?'⚡最強開運日　':'🎋 ')+_kc.names.join('・'),W/2,54);
-    }
+    var all=JSON.stringify([r.gameTitle,r.gachaTitle,r.targetName,r.luckyTimes,r.kichi,r.kyou,r.rekichu,r.rokuyo,r.moonPhase])
+      +'総合運気最適時刻本日の激アツ位狙い鑑定年月日連占いはお楽しみです。ガチャ結果ゲーム側乱数で決まり○柱甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥一二三四五六七八九白黒碧緑黄赤紫水木火土金星'+verdictOf(r.score).label;
+    ready=Promise.race([
+      Promise.all([document.fonts.load('700 40px "Noto Serif JP"',all),document.fonts.load('400 24px "Noto Serif JP"',all),document.fonts.load('700 54px Cinzel','GACHA ORACLE0123456789')]),
+      new Promise(function(ok){setTimeout(ok,1500);})
+    ]).catch(function(){});
   }catch(e){}
-  ctx.translate(0,HEADER_H);
-  ctx.textAlign='center';ctx.fillStyle='#C9A84C';ctx.font='bold 36px serif';
-  ctx.fillText('GACHA ORACLE 霊眼統合占術システム',W/2,60);
-  ctx.fillStyle='#EDE6F5';ctx.font='bold 28px serif';
-  ctx.fillText(r.gameTitle+(r.gachaTitle?' - '+r.gachaTitle:''),W/2,105);
-  if(r.targetName){ctx.fillStyle='#C9A84C';ctx.font='22px serif';ctx.fillText('狙い: '+r.targetName,W/2,140);}
-  ctx.fillStyle='#A78BFA';ctx.font='bold 26px serif';
-  ctx.fillText('総合運気スコア: '+r.score+'pt',W/2,175);
-  ctx.fillStyle='rgba(255,255,255,0.15)';ctx.fillRect(60,200,W-120,2);
-  var y=240;
-  r.luckyTimes.forEach(function(t,i){
-    ctx.fillStyle=i===0?'rgba(201,168,76,0.25)':i===1?'rgba(139,92,246,0.15)':'rgba(255,255,255,0.06)';
-    ctx.fillRect(60,y-28,W-120,180);
-    ctx.textAlign='left';ctx.fillStyle='#C9A84C';ctx.font='bold 22px serif';
-    ctx.fillText('第'+t.rank+'候補  '+t.date,90,y+10);
-    ctx.fillStyle='#EDE6F5';ctx.font='bold 28px serif';ctx.fillText(t.time,90,y+50);
-    var pp=t.pinpoint&&typeof t.pinpoint==='object'?t.pinpoint.range:String(t.pinpoint||'');
-    ctx.fillStyle='#F87171';ctx.font='bold 20px serif';ctx.fillText('激アツ: '+pp,90,y+85);
-    ctx.textAlign='right';ctx.fillStyle='#EDD070';ctx.font='bold 26px serif';
-    ctx.fillText('10連 x '+t.tenPulls+'回',W-90,y+50);
-    ctx.fillStyle='#6E5F88';ctx.font='18px serif';ctx.fillText('運気 '+t.score+'pt',W-90,y+90);
-    ctx.textAlign='left';y+=210;
-  });
-  if(hotTimes.length>0){
-    y+=20;
-    ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(60,y,W-120,2);y+=24;
-    ctx.textAlign='center';ctx.fillStyle='#F87171';ctx.font='bold 26px serif';
-    ctx.fillText('本日の激アツ時刻',W/2,y+20);y+=50;
-    hotTimes.forEach(function(t,i){
-      ctx.fillStyle=i===0?'rgba(201,168,76,0.3)':i===1?'rgba(139,92,246,0.2)':'rgba(255,255,255,0.07)';
-      ctx.fillRect(60,y-10,W-120,90);
-      ctx.textAlign='left';
-      var lbl=['1位','2位','3位'][i];
-      ctx.fillStyle='#C9A84C';ctx.font='bold 18px serif';ctx.fillText(lbl,90,y+18);
-      ctx.fillStyle='#F87171';ctx.font='bold 26px serif';ctx.fillText(t.range,90,y+52);
-      y+=110;
+  return ready.then(function(){
+    var cv=drawResultCard(r,hotTimes);
+    var make=function(type,q){return new Promise(function(ok){cv.toBlob(ok,type,q);});};
+    return make('image/png').then(function(b){
+      // 大きすぎると送れないアプリがあるので、6MBを超えたら高画質のJPEGにする
+      return (b&&b.size<=6e6)?b:make('image/jpeg',.95);
     });
-  }
-  ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(60,y,W-120,2);
-  ctx.fillStyle='#6E5F88';ctx.font='16px serif';ctx.textAlign='center';
-  ctx.fillText('Powered by GACHA ORACLE',W/2,y+30);
-  var dataUrl=cv.toDataURL('image/png');
-  var filename='gacha-oracle-result.png';
-  var blob=_dataUrlToBlob(dataUrl);
-  if(blob.size>3500000){try{blob=_dataUrlToBlob(cv.toDataURL('image/jpeg',0.92));filename='gacha-oracle-result.jpg';}catch(e){}}
-  _shareOrSave(blob,filename,'GACHA ORACLE 結果');
+  }).then(function(b){
+    if(!b)throw new Error('image');
+    return _shareOrSave(b,'gacha-oracle-result.'+(b.type==='image/png'?'png':'jpg'),'GACHA ORACLE 結果');
+  }).catch(function(e){console.warn('保存画像を作れませんでした',e);_toast('画像を作れませんでした。もう一度お試しください');return false;})
+    .then(function(ok){_cardBusy=false;return ok;});
 }
 
 // ═══════════════════════════════════════════════════
