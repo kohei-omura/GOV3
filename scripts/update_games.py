@@ -112,6 +112,17 @@ EOS_PATTERNS = ['サービス終了', 'サービスを終了', 'サービス提�
                 'end of service', 'service will end']
 
 
+# 終了の告知ではない定型文。利用規約の「サービス終了日までを利用期間とする」を告知と
+# 読み違え、稼働中のモンギル：STAR DIVE を4か月近く「終了の可能性」にしていた。
+EOS_BOILERPLATE = re.compile(
+    r'サービス終了(?:日|時)?(?:まで|後|以降)'
+    r'|サービス(?:提供)?(?:を|の提供を)?終了(?:する|した|となる|になる)?(?:場合|こと|可能性|まで)'
+    r'|(?:until|after|before)(?: the)? end of service')
+
+# 終了が公式に発表済みのタイトル（ストアから消えると理由が分からなくなるため書いておく）
+KNOWN_EOS = {'うたわれLF': '2026年4月23日にサービス終了'}
+
+
 def norm(s):
     """名寄せ用正規化: 全半角統一・空白記号除去・小文字化"""
     s = unicodedata.normalize('NFKC', s).lower()
@@ -494,6 +505,7 @@ def is_game_app(res):
 def eos_notice(res):
     """ストア説明文・更新履歴にサービス終了の告知が出ているか"""
     blob = ((res.get('description') or '') + ' ' + (res.get('releaseNotes') or '')).lower()
+    blob = EOS_BOILERPLATE.sub(' ', blob)
     for pat in EOS_PATTERNS:
         if pat.lower() in blob:
             return pat
@@ -538,7 +550,12 @@ def check_title(value, label, term, app_id):
         if not ok:
             return {'alive': None, 'appId': app_id, 'name': None, 'reason': '通信失敗'}
         if res is None:
-            return {'alive': False, 'appId': app_id, 'name': None, 'reason': 'ストアから配信停止'}
+            # 別のIDで出し直されていないか、名前でも探す
+            again = check_title(value, label, term, None)
+            if again['alive']:
+                return again
+            return {'alive': False, 'appId': app_id, 'name': None, 'reason':
+                    'App Storeで新規ダウンロード停止中（終了とは限らず、審査の都合などでも起きます）'}
         pat = eos_notice(res)
         if pat:
             return {'alive': False, 'appId': app_id, 'name': res.get('trackName'),
@@ -649,6 +666,9 @@ def main():
             checks[-1]['reason'] = f"照合失敗だが売上{rank}位に在位（{r['reason']}）"
             r['alive'] = True
 
+        if r['alive'] is False and value in KNOWN_EOS:
+            r['reason'] = KNOWN_EOS[value]
+
         if r['alive'] is True:
             miss_state[value] = 0
             playing.append({'value': value, 'label': label, 'rank': rank})
@@ -661,7 +681,8 @@ def main():
             # 実際に消すかどうかは利用者が画面から手動で決める。
             playing.append({'value': value, 'label': label, 'rank': rank,
                             'sunsetting': True, 'missDays': miss_state[value],
-                            'reason': r['reason']})
+                            'reason': r['reason'],
+                            **({'ended': True} if value in KNOWN_EOS else {})})
             if miss_state[value] >= GRACE_DAYS:
                 suspect.append({'value': value, 'label': label,
                                 'since': eos_prev.get(value, {}).get('since', today.strftime('%Y-%m-%d')),

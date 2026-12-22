@@ -81,6 +81,20 @@ check(best is real, '攻略ガイドではなく本編を選ぶ', best and best[
 print('② ストア説明文のサービス終了告知')
 check(ug.eos_notice({'description': '2026年10月31日をもちましてサービス終了とさせていただきます。'})
       == 'サービス終了', '終了告知を検出する')
+# 実際のストア説明文（モンギル：STAR DIVE）。規約の定型文を終了告知と読み違えていた
+check(ug.eos_notice({'description': '(利用期間が表示されていない場合、サービス終了日までを利用期間とする)'}) is None,
+      '規約の「サービス終了日まで」は終了告知とみなさない')
+check(ug.eos_notice({'description': 'サービス終了日まで遊べます。', 'releaseNotes': 'サービス終了のお知らせ'}) is not None,
+      '定型文と本物の告知が両方あれば、告知として拾う')
+check(ug.eos_notice({'description': '予告なくサービスを終了する場合があります'}) is None, '「終了する場合があります」は告知ではない')
+_l, _s = ug.itunes_lookup, ug.itunes_search
+ug.itunes_lookup = lambda i: (None, True)
+ug.itunes_search = lambda t: ([{'trackId': 9, 'trackName': '原神', 'primaryGenreId': 6014}], True)
+check(ug.check_title('原神', '原神', '原神', 1)['appId'] == 9, '別のIDで出し直されていれば稼働中とみなす')
+ug.itunes_search = lambda t: ([], True)
+_r = ug.check_title('原神', '原神', '原神', 1)
+check(_r['alive'] is False and _r['appId'] == 1 and '終了とは限らず' in _r['reason'], '新規ダウンロード停止を「終了」と言い切らない')
+ug.itunes_lookup, ug.itunes_search = _l, _s
 check(ug.eos_notice({'description': '期間限定イベント開催中！', 'releaseNotes': '不具合を修正しました'})
       is None, '通常の説明文では誤検出しない')
 

@@ -30,6 +30,11 @@ input[type="checkbox"]{width:18px;height:18px}
 /* .rst-btn は幅100%。横並び（flex:none）に置いたときに入力欄を潰したり画面外へ出たりしないよう、
    幅を中身に合わせる（追加ボタン・保存ボタンで実際に起きていた） */
 .rst-btn[style*="flex:none"]{width:auto}
+/* 副題が「オカルト情／報 融合」のように単語の途中で折れないようにする */
+.hdr-sub span{display:inline-block}
+/* 押した瞬間が分かるように */
+button:active:not(:disabled){filter:brightness(1.18);transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){button:active{transform:none!important}}
 html{scroll-behavior:smooth}
 body{font-family:'Noto Serif JP',serif;background:var(--void);color:var(--text);min-height:100vh;overflow-x:hidden}
 .bg-nebula{position:fixed;inset:0;pointer-events:none;z-index:0;background:
@@ -249,7 +254,7 @@ canvas#cosmos{position:fixed;inset:0;pointer-events:none;z-index:0}
 <header class="hdr">
   <span class="hdr-sigil">🔮</span>
   <h1>GACHA ORACLE<br><span style="font-size:.52em;letter-spacing:.32em;opacity:.8">霊眼統合占術システム</span></h1>
-  <p class="hdr-sub">by クトちゃん — 全占術 × オカルト情報 融合</p>
+  <p class="hdr-sub"><span>by クトちゃん</span> — <span>全占術 × オカルト情報 融合</span></p>
   <div class="hdr-tags">
     <span class="hdr-tag">西洋占星術</span><span class="hdr-tag">九星気学</span><span class="hdr-tag">四柱推命</span>
     <span class="hdr-tag">月齢計算</span><span class="hdr-tag">タロット</span><span class="hdr-tag">数秘術</span>
@@ -541,7 +546,7 @@ const SS=(function(){
 //   暦・スコアの計算を触ったときだけでなく、保存する結果に項目を足した
 //   ときも必ず更新すること（古い結果には新しい項目が無く、表示が欠ける）。
 // ══════════════════════════════════════════════════
-var CALC_REV='2026-11-15-rank-order';
+var CALC_REV='2026-12-22-gacha-spec';
 (function purgeStaleCalcCache(){
   try{
     if(SS.get('gachaOracle_calcRev')===CALC_REV)return;
@@ -2554,12 +2559,12 @@ const GACHA_PRESETS={
   '原神':              {label:'原神 限定★5',       rate:0.6, pity:90, soft:74, step:6, share:0.5, nextGuar:true, stone:160},
   '崩壊：スターレイル':{label:'スターレイル 限定★5',rate:0.6, pity:90, soft:74, step:6, share:0.5, nextGuar:true, stone:160},
   'ゼンレスゾーンゼロ':{label:'ゼンゼロ 限定S級',   rate:0.6, pity:90, soft:74, step:6, share:0.5, nextGuar:true, stone:160},
-  '鳴潮':              {label:'鳴潮 限定★5',       rate:0.8, pity:80, soft:66, step:6, share:1,   nextGuar:false,stone:160},
+  '鳴潮':              {label:'鳴潮 限定★5',       rate:0.8, pity:80, soft:66, step:6, share:0.5, nextGuar:true, stone:160},
   '崩壊3rd':           {label:'崩壊3rd 限定★S',    rate:1.5, pity:100,soft:0,  step:0, share:1,   nextGuar:false,stone:280},
   'NIKKE':             {label:'NIKKE ピックアップSSR',rate:2, pity:200,soft:0, step:0, share:1,   nextGuar:false,stone:300},
   'ブルーアーカイブ':  {label:'ブルアカ ピックアップ★3',rate:0.7,pity:200,soft:0,step:0,share:1,  nextGuar:false,stone:120},
   'Fate/GO':           {label:'FGO ピックアップSSR', rate:0.8, pity:330,soft:0, step:0, share:1,  nextGuar:false,stone:0},
-  'プリコネR':         {label:'プリコネR ピックアップ★3',rate:0.7,pity:300,soft:0,step:0,share:1, nextGuar:false,stone:150},
+  'プリコネR':         {label:'プリコネR ピックアップ★3',rate:0.7,pity:200,soft:0,step:0,share:1, nextGuar:false,stone:150},
   'ヘブバン':          {label:'ヘブバン ピックアップ★3',rate:0.75,pity:200,soft:0,step:0,share:1, nextGuar:false,stone:0},
   'ウマ娘':            {label:'ウマ娘 ピックアップ★3',rate:0.75,pity:200,soft:0,step:0,share:1,  nextGuar:false,stone:150},
   'グラブル':          {label:'グラブル ピックアップSSR',rate:0.3,pity:300,soft:0,step:0,share:1, nextGuar:false,stone:300},
@@ -3403,11 +3408,13 @@ function displayResult(result){
 // 配布ヘルパー: iOSでも確実に保存できるよう「共有シート→a[download]→新規タブ」の順で同期実行
 function _toast(msg){try{var t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:50%;bottom:32px;transform:translateX(-50%);max-width:88%;text-align:center;background:rgba(20,12,40,.96);color:#EDE6F5;border:1px solid rgba(201,168,76,.4);border-radius:12px;padding:10px 18px;font-size:.8rem;z-index:99999;box-shadow:0 8px 30px rgba(0,0,0,.5)';document.body.appendChild(t);setTimeout(function(){t.style.transition='opacity .4s';t.style.opacity='0';setTimeout(function(){t.remove();},400);},2400);}catch(e){}}
 function _dataUrlToBlob(u){var parts=u.split(','),mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/png',bin=atob(parts[1]),len=bin.length,arr=new Uint8Array(len);for(var i=0;i<len;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime});}
+/* 戻り値は「保存できたか」。共有画面で取り消したときは false */
 function _shareOrSave(blob,filename,title){
   var file=null;try{file=new File([blob],filename,{type:blob.type});}catch(e){}
-  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:title||filename}).catch(function(){});return;}
-  try{var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){try{document.body.removeChild(a);}catch(e){}URL.revokeObjectURL(url);},150);return;}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){return navigator.share({files:[file],title:title||filename}).then(function(){return true;},function(){return false;});}
+  try{var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){try{document.body.removeChild(a);}catch(e){}URL.revokeObjectURL(url);},150);return Promise.resolve(true);}catch(e){}
   try{var u2=URL.createObjectURL(blob);window.open(u2,'_blank');_toast('保存できない場合は画像を長押しで保存してください');}catch(e){_toast('保存に失敗しました');}
+  return Promise.resolve(false);
 }
 function downloadImage(){
   var r=_lastResult, hotTimes=_lastHotTimes||[];
@@ -3884,7 +3891,8 @@ function rankCandidates() {
   // 自分で足したものを最優先にする。自動の一覧は末尾に手動分が付く並びなので、
   // そのまま上限で切ると、わざわざ追加したタイトルから先に落ちてしまう。
   var ep = [];
-  try { ep = effectivePlaying(); } catch (e) {}
+  // 終了が発表済みのタイトルは、一覧には残しても「引くべき」候補にはしない
+  try { ep = effectivePlaying().filter(function (g) { return !g.ended; }); } catch (e) {}
   ep.filter(function (g) { return g.src === 'user'; }).forEach(function (g) { push(g.value); });
   try { myGames().forEach(function (g) { push(g.name); }); } catch (e) {}
   ep.filter(function (g) { return g.src !== 'user'; }).forEach(function (g) { push(g.value); });
@@ -4282,10 +4290,9 @@ function syncGameSelect() {
    であり、後者を1勝として数えれば的中率はいくらでも上がる。
    そこで「当たったか」ではなく「期待よりどれだけ良かったか」を測る。
 
-     運の良さ = 実測(0 or 1) − その連数で目玉に届く確率
+     運の良さ = 実測(0 or 1) − 10連ごとの当たる確率の合計（pullExposure）
 
-   200連なら期待1.00・実測1なので ±0 となり、連数で押し切った分は
-   自動的に評価から外れる。10連で当てれば +0.93 と正しく効く。
+   少ない連数で当てれば＋、天井まで苦戦すれば当たっても−になる。
    ════════════════════════════════════════════════════════════ */
 
 /* ゲームごとのガチャ仕様。ここで入力した値は次回以降そのゲームに使い回す。
@@ -4303,6 +4310,12 @@ function saveGachaSpec(game, spec) {
   _lsSet(GSPEC_KEY, o);
 }
 
+/* 以前の内蔵プリセットの誤り（プリコネRを300連としていた）が、記録フォームの
+   自動入力を通じて「自分で登録した仕様」として保存されている端末がある。 */
+function _isOldPreset(game, sp) {
+  return game === 'プリコネR' && !!sp && +sp.rate === 0.7 && +sp.pity === 300;
+}
+
 /* そのゲームのガチャ仕様を、確からしい順に探す。
      ① 自分で登録した値（記録フォーム）
      ② マイゲーム帳に入れた提供割合・天井
@@ -4312,6 +4325,7 @@ function specForGame(game) {
   if (!game) return null;
   var pre = GACHA_PRESETS[game] || null;
   var own = gachaSpecs()[game] || null;
+  if (_isOldPreset(game, own)) own = null;
   if (!own || !(own.rate > 0)) {
     var mg = null;
     try {
@@ -4333,8 +4347,10 @@ function specForGame(game) {
    後から仕様を登録すると、過去の記録も遡って比較に使えるようになる。 */
 function pullParams(rec) {
   var p = rec && rec.prm;
-  if (p && p.rate > 0) return p;
-  return specForGame(rec && rec.game);
+  if (!(p && p.rate > 0) || _isOldPreset(rec.game, p)) return specForGame(rec && rec.game);
+  // 方式（すり抜け・ソフト天井）は利用者の入力ではなく内蔵値なので、常に今の内蔵値を使う
+  var pre = GACHA_PRESETS[rec.game];
+  return pre ? { rate: p.rate, pity: p.pity, soft: pre.soft, step: pre.step, share: pre.share, nextGuar: !!pre.nextGuar } : p;
 }
 
 /* n連までに目玉へ到達する確率（すり抜け・ソフト天井・天井を織り込む） */
@@ -4373,27 +4389,47 @@ function _twoSidedP(z) {
   return Math.max(0, Math.min(1, 2 * tail));
 }
 
-/* その記録が引きの良し悪しを語れるか。
-   期待確率が1.00（天井まで回した）や0.00の記録は、結果がどちらでも情報量がない。
-   これを混ぜると「天井まで回して当てた」が加点され、逆に仕様と噛み合わない記録が
-   大きな減点として効いてしまう。どちらにも使わず数だけ数える。 */
-function isInformative(rec) {
-  var p = expectTarget(rec);
-  return p != null && p > 0.001 && p < 0.999;
+/* 仕様ごとの累積確率（天井カウント0から） */
+var _cdfCache = {};
+function _specCdf(p) {
+  var key = [p.rate, p.pity, p.soft, p.step, p.share, p.nextGuar ? 1 : 0].join('|');
+  return _cdfCache[key] || (_cdfCache[key] = targetCdfFrom(p, 0, false));
 }
 
-/* 記録群の集計。diff が「期待より何回分多く当てたか」 */
+/* その記録で「当たるはずだった回数」。
+   10連ごとに「まだ当たっていないときに、次の10連で当たる確率」を足していく。
+   以前は「その連数までに当たる確率」を1回だけ引いていたが、当たったところで
+   引くのをやめる普通の引き方だと、早く当てた記録ばかり大きな＋になり、天井まで
+   苦戦した記録は捨てられていた。占いの効果がゼロの模擬データでも80%の確率で
+   「差がある」と誤判定した。この足し方なら、どこでやめても平均が0になる。 */
+function pullExposure(rec) {
+  var p = pullParams(rec), n = +(rec && rec.pulls) || 0;
+  if (!p || n <= 0) return null;
+  // 当たった後も引き続けた分は数えない（何連目かが分かる場合）
+  if (isTargetHit(rec) && rec.hitAt > 0) n = Math.min(n, Math.ceil(rec.hitAt / 10) * 10);
+  var cdf = _specCdf(p);
+  if (!cdf) return null;
+  var F = function (k) { return cdf[Math.min(k, cdf.length - 1)]; };
+  var exp = 0, varr = 0;
+  for (var k = 0; k < n && F(k) < 0.9999; k += 10) {
+    var h = Math.min(1, (F(Math.min(n, k + 10)) - F(k)) / (1 - F(k)));
+    exp += h; varr += h * (1 - h);
+  }
+  return { exp: exp, varr: varr, sure: F(n) >= 0.9999 };
+}
+
+/* 記録群の集計。diff が「期待より何回分多く当てたか」。
+   必ず当たる連数なのに外れている記録は、登録した仕様と合っていないので数えない（flat） */
 function luckOf(arr) {
   var exp = 0, varr = 0, obs = 0, n = 0, flat = 0;
   arr.forEach(function (r) {
-    var p = expectTarget(r);
-    if (p == null) return;
-    if (!(p > 0.001 && p < 0.999)) { flat++; return; }
-    n++; exp += p; varr += p * (1 - p); obs += isTargetHit(r) ? 1 : 0;
+    var e = pullExposure(r);
+    if (!e) return;
+    if (e.sure && !isTargetHit(r)) { flat++; return; }
+    n++; exp += e.exp; varr += e.varr; obs += isTargetHit(r) ? 1 : 0;
   });
   return { n: n, obs: obs, exp: exp, varr: varr, diff: obs - exp, flat: flat };
 }
-
 
 function _hotListNow() {
   try {
@@ -4594,7 +4630,7 @@ function openPullFormTop() {
   host.innerHTML =
     '<div id="pull-form" class="glass" style="margin-bottom:14px">' +
     '<div style="font-weight:700;font-size:.88rem;margin-bottom:4px">🎰 引いた結果を記録</div>' +
-    '<div style="font-size:.66rem;color:var(--muted);margin-bottom:10px">連数あたりの期待値と比べて記録します（天井で押し切った分は評価に入りません）</div>' +
+    '<div style="font-size:.66rem;color:var(--muted);margin-bottom:10px">連数あたりの期待値と比べて記録します（天井まで苦戦した分は−になります）</div>' +
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
     '<label style="font-size:.7rem;color:var(--muted);grid-column:span 2">ゲーム' +
     '<select id="pf-game" style="width:100%;margin-top:3px;padding:8px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:inherit;font-size:.8rem">' +
@@ -4691,7 +4727,7 @@ function refreshSpecFields(force) {
     var e = targetReachProb(sp, n);
     if (e != null) {
       txt += '<br>この仕様なら <b>' + n + '連で目玉が出る確率は約 ' + (e * 100).toFixed(1) + '%</b>'
-           + (e > 0.999 ? '（必ず当たるので、当たっても外れても比較には使いません）' : '');
+           + (e > 0.999 ? '（天井なので必ず当たります。そこまで外れ続けた分は−になります）' : '');
     }
   }
   note.innerHTML = txt;
@@ -4718,7 +4754,7 @@ function openPullForm() {
   var html =
     '<div id="pull-form" class="glass" style="margin-top:12px">' +
     '<div style="font-weight:700;font-size:.88rem;margin-bottom:4px">🎰 引いた結果を記録</div>' +
-    '<div style="font-size:.66rem;color:var(--muted);margin-bottom:10px">連数あたりの期待値と比べて記録します（天井で押し切った分は評価に入りません）</div>' +
+    '<div style="font-size:.66rem;color:var(--muted);margin-bottom:10px">連数あたりの期待値と比べて記録します（天井まで苦戦した分は−になります）</div>' +
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
     '<label style="font-size:.7rem;color:var(--muted)">ゲーム<input id="pf-game" value="' + esc(g) + '" style="width:100%;margin-top:3px;padding:8px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:inherit;font-size:.8rem"></label>' +
     '<label style="font-size:.7rem;color:var(--muted)">引いた連数<input id="pf-pulls" type="number" inputmode="numeric" placeholder="10" style="width:100%;margin-top:3px;padding:8px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:inherit;font-size:.8rem"></label>' +
@@ -4776,7 +4812,10 @@ function savePull() {
   // 入力されたガチャ仕様は、そのゲームの設定として覚えておく。
   // 一度入れれば次回から自動で入り、過去の記録も遡って比較に使えるようになる。
   var _rate = parseFloat(g('pf-rate')), _pity = parseInt(g('pf-pity'), 10);
-  if (_rate > 0) saveGachaSpec(name, { rate: _rate, pity: _pity > 0 ? _pity : 0 });
+  // 自動で入った値のままなら保存しない（内蔵値を直しても古い値が残り続けるため）
+  var _known = specForGame(name);
+  var _same = _known && _known.rate === _rate && (_known.pity || 0) === (_pity > 0 ? _pity : 0);
+  if (_rate > 0 && !_same) saveGachaSpec(name, { rate: _rate, pity: _pity > 0 ? _pity : 0 });
   // ガチャ仕様と「その連数で目玉に届く確率」を記録時に確定させる。
   // 後からプリセットを直しても過去の評価が動かないようにするため。
   var _pp = pullParams({ game: name });
@@ -4794,7 +4833,7 @@ function savePull() {
   if (typeof rec.exp === 'number') {
     var d = (isTargetHit(rec) ? 1 : 0) - rec.exp;
     note = '／' + n + '連で目玉が出る確率は ' + Math.round(rec.exp * 100) + '%'
-         + (Math.abs(d) < 0.05 ? '（想定どおり）' : (d > 0 ? '（期待より good）' : '（期待より渋め）'));
+         + (Math.abs(d) < 0.05 ? '（想定どおり）' : (d > 0 ? '（期待より良い引き）' : '（期待より渋め）'));
   }
   _toast('記録しました（' + where + note + '）');
   try { if (document.getElementById('stats-body')) renderStats(); } catch (e) {}
@@ -4900,7 +4939,7 @@ function _backupSpec() {
       [PLAY_REMOVED_KEY]: null,
       [HIDDEN_KEY]: null
     },
-    maps: [GSPEC_KEY],
+    maps: [GSPEC_KEY, PLAY_ACK_KEY],
     scalars: [BUDGET_KEY, YEN_PER_PULL_KEY, 'gachaOracle_profile'],
     prefixes: [STONE_KEY],
     caps: { [PULLS_KEY]: PULLS_MAX, [SKIPS_KEY]: SKIPS_MAX, [MYGAMES_KEY]: MYGAMES_MAX, [HOT_KEY]: HOT_PLAN_MAX }
@@ -4975,12 +5014,18 @@ function exportBackup() {
   var b = buildBackup();
   var d = new Date(), pad = function (x) { return ('0' + x).slice(-2); };
   var name = 'gacha-oracle-backup-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
-  try {
-    _shareOrSave(new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' }), name, 'GACHA ORACLE バックアップ');
+  var out;
+  try { out = _shareOrSave(new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' }), name, 'GACHA ORACLE バックアップ'); }
+  catch (e) { out = Promise.resolve(false); }
+  // 共有画面で取り消したのに「書き出し済み」と記録すると、控えが無いまま安心させてしまう
+  return out.then(function (ok) {
+    if (!ok) { _toast('書き出していません（取り消し、または失敗）'); return false; }
     _lsSet(LAST_BACKUP_KEY, Date.now());
-  } catch (e) { _toast('書き出しに失敗しました'); return; }
-  renderBackupStatus();
-  _toast('書き出しました（記録 ' + b.counts.pulls + '件・見送り ' + b.counts.skips + '件）');
+    renderBackupStatus();
+    try { if (document.getElementById('stats-body')) renderStats(); } catch (e) {}
+    _toast('書き出しました（記録 ' + b.counts.pulls + '件・見送り ' + b.counts.skips + '件）');
+    return true;
+  });
 }
 
 function importBackupFile(input) {
@@ -5047,12 +5092,11 @@ function renderStats() {
 
   // ── 期待値との比較 ──
   //   「当たったか」ではなく「期待よりどれだけ良かったか」を見る。
-  //   天井まで回した記録は期待1.00なので差が0になり、評価に効かない。
   var scored = list.filter(function (r) { return expectTarget(r) != null; });
   var noSpec = list.length - scored.length;
-  var flatN = scored.filter(function (r) { return !isInformative(r); }).length;
   var LA = luckOf(scored.filter(function (r) { return r.hot === true; }));
   var LB = luckOf(scored.filter(function (r) { return r.hot === false; }));
+  var flatN = luckOf(scored).flat;
   var sgn = function (x) { return (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1); };
   var tile = function (ttl, L, hi) {
     return '<div style="flex:1;min-width:0;padding:10px;border-radius:10px;background:' +
@@ -5063,7 +5107,7 @@ function renderStats() {
       (L.n ? sgn(L.diff) + '<span style="font-size:.7rem;font-weight:400">回分</span>' : '—') + '</div>' +
       '<div style="font-size:.66rem;color:var(--muted)">' +
       (L.n ? '目玉 ' + L.obs + '回／期待 ' + L.exp.toFixed(1) + '回（n=' + L.n + '）'
-           : (L.flat ? '天井まで回した ' + L.flat + '件のみ' : '比較できる記録なし')) +
+           : (L.flat ? '仕様と合わない ' + L.flat + '件のみ' : '比較できる記録なし')) +
       '</div></div>';
   };
 
@@ -5074,7 +5118,7 @@ function renderStats() {
       '帯内 ' + LA.n + '件 ／ 帯外 ' + LB.n + '件。どちらも' + MIN_N + '件たまると比較を出します。</div>';
   } else if (LA.varr <= 0 || LB.varr <= 0) {
     verdict = '<div style="font-size:.7rem;color:var(--muted);margin-top:8px">' +
-      'すべて天井まで回した記録のため、引きの良し悪しは判定できません。</div>';
+      '必ず当たる条件の記録だけなので、引きの良し悪しは判定できません。</div>';
   } else {
     var d = LA.diff / LA.n - LB.diff / LB.n;
     var se = Math.sqrt(LA.varr / (LA.n * LA.n) + LB.varr / (LB.n * LB.n));
@@ -5092,8 +5136,8 @@ function renderStats() {
     '<div style="font-size:.66rem;color:var(--muted);margin-top:8px;line-height:1.6">' +
     'ガチャの結果はゲーム側の乱数で決まります。ここは「占いが当たったか」ではなく、' +
     '<b>その連数で普通に期待できる結果と比べてどうだったか</b>を残す欄です。<br>' +
-    '例）天井200連まで回して目玉が出るのは確率100%なので ±0。10連で当てれば大きな＋になります。' +
-    (flatN ? '<br>※ 天井まで回した ' + flatN + '件は、結果がどちらでも情報がないため比較に使っていません。' : '') +
+    '例）10連で当てれば大きな＋。200連かけて当てたときは、途中で外れ続けた分が−になります。' +
+    (flatN ? '<br>※ 天井に届く連数なのに目玉が無い ' + flatN + '件は、登録した仕様と合わないため比較に使っていません。' : '') +
     (noSpec ? '<br><span style="color:#FBBF24">※ ガチャ仕様が未登録の ' + noSpec + '件は比較に使えていません。'
       + '「🎰 記録」の提供割合・天井を一度入れると、そのゲームの過去の記録もまとめて比較に入ります。</span>' : '') +
     '</div>';
@@ -6062,15 +6106,26 @@ function renderMonthlyRanking(){
 //   removed に入れた value は隠し、added の分を末尾に足す。どちらも端末内に保存。
 var PLAY_REMOVED_KEY='gachaOracle_playRemoved';
 var PLAY_ADDED_KEY  ='gachaOracle_playAdded';
+// 「遊べている」と利用者が確かめたタイトル {value: そのときの理由}。理由が変わればまた知らせる
+var PLAY_ACK_KEY='gachaOracle_playAck';
+function playAck(){ var o=_lsGet(PLAY_ACK_KEY,{}); return (o&&typeof o==='object'&&!Array.isArray(o))?o:{}; }
+function _ackReason(r){ return String(r||'').split('（')[0]; }   // （）内は検索結果などで毎日変わる
+function ackPlayingTitle(value){
+  var g=((GAMES_JSON&&GAMES_JSON.playing)||[]).filter(function(x){return x.value===value;})[0];
+  if(!g)return;
+  var o=playAck(); o[value]=_ackReason(g.reason); _lsSet(PLAY_ACK_KEY,o);
+  refreshGameSelect();
+  _toast('「'+g.label+'」の印を外しました（一覧には残ります）');
+}
 function playRemoved(){ var a=_lsGet(PLAY_REMOVED_KEY,[]); return Array.isArray(a)?a:[]; }
 function playAdded(){   var a=_lsGet(PLAY_ADDED_KEY,[]);   return Array.isArray(a)?a:[]; }
 // games.json ＋ ユーザー編集 を合成した「プレイ中のタイトル」
 function effectivePlaying(){
   var base=(GAMES_JSON&&Array.isArray(GAMES_JSON.playing))?GAMES_JSON.playing:[];
-  var rm=playRemoved();
+  var rm=playRemoved(), ack=playAck();
   var out=base.filter(function(g){return rm.indexOf(g.value)<0;})
               .map(function(g){return{value:g.value,label:g.label,rank:g.rank,
-                                      sunsetting:g.sunsetting,reason:g.reason,src:'auto'};});
+                                      sunsetting:!!g.sunsetting&&ack[g.value]!==_ackReason(g.reason),reason:g.reason,ended:!!g.ended,src:'auto'};});
   var seen={}; out.forEach(function(g){seen[g.value]=1;});
   playAdded().forEach(function(g){
     if(seen[g.value])return;
@@ -6171,19 +6226,25 @@ function renderPlayingList(){
     return ra-rb||a.i-b.i;
   }).map(function(x){return x.g;});
   box.innerHTML=list.map(function(g){
-    return '<div style="display:flex;align-items:center;gap:7px;padding:6px 9px;margin-bottom:5px;'
+    var arg=JSON.stringify(g.value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+    return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:6px 9px;margin-bottom:5px;'
       +'background:'+(g.sunsetting?'rgba(251,191,36,.07)':'rgba(255,255,255,.02)')+';'
       +'border:1px solid '+(g.sunsetting?'rgba(251,191,36,.28)':'rgba(255,255,255,.07)')+';border-radius:9px">'
       +'<span style="flex:1;min-width:0;font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(g.label)+'</span>'
       +(g.src==='user'?'<span style="flex:none;font-size:.66rem;color:#7DD3FC;border:1px solid rgba(56,189,248,.35);border-radius:8px;padding:1px 6px">手動</span>':'')
-      +(g.sunsetting?'<span title="'+esc(g.reason||'App Storeで見つかりませんでした')
-          +'\nストア名の変更で見つからないだけの場合もあります。自動では削除しません。" '
-          +'style="flex:none;font-size:.66rem;color:#FBBF24;border:1px solid rgba(251,191,36,.4);'
+      +(g.sunsetting?'<span style="flex:none;font-size:.66rem;color:#FBBF24;border:1px solid rgba(251,191,36,.4);'
           +'border-radius:8px;padding:1px 6px">⚠要確認</span>':'')
       +salesRankBadge(typeof g.rank==='number'?g.rank:salesRankOf(g.value),{small:true})
-      +'<button type="button" title="プレイ中から外す" onclick="removePlayingTitle('+JSON.stringify(g.value).replace(/"/g,'&quot;')+')" '
+      +'<button type="button" title="プレイ中から外す" onclick="removePlayingTitle('+arg+')" '
       +'style="flex:none;background:rgba(248,113,113,.10);border:1px solid rgba(248,113,113,.38);border-radius:7px;color:#F87171;'
-      +'font-size:.66rem;padding:4px 10px;cursor:pointer;white-space:nowrap">✕ 削除</button></div>';
+      +'font-size:.66rem;padding:4px 10px;cursor:pointer;white-space:nowrap">✕ 削除</button>'
+      // 理由はスマホでも読めるよう行の下に出す（以前は長押しでも出ないツールチップだけだった）
+      +(g.sunsetting?'<div style="flex:1 1 100%;display:flex;align-items:center;gap:8px;font-size:.68rem;line-height:1.5;color:#FCD34D">'
+        +'<span style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(g.reason||'App Storeで見つかりませんでした')+'</span>'
+        +(g.ended?'':'<button type="button" onclick="ackPlayingTitle('+arg+')" style="flex:none;background:rgba(74,222,128,.08);'
+        +'border:1px solid rgba(74,222,128,.32);border-radius:7px;color:#4ADE80;font-size:.66rem;padding:4px 10px;cursor:pointer;'
+        +'white-space:nowrap;font-family:inherit">✓ 遊べている</button>')+'</div>':'')
+      +'</div>';
   }).join('');
 }
 var GAMES_JSON=null;              // 読み込んだ games.json

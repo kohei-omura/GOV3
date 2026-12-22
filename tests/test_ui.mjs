@@ -74,6 +74,8 @@ const document = ctx.document;
 // ── ① プレイ中タイトルの手動追加・削除 ────────────────────────
 console.log('① プレイ中タイトルの手動追加・削除');
 ctx.GAMES_JSON = JSON.parse(readFileSync(join(ROOT, 'data', 'games.json'), 'utf8'));
+// 実データの印は日々変わるので、テスト用に必ず1本は要確認にしておく
+Object.assign(ctx.GAMES_JSON.playing.at(-1), { sunsetting: true, reason: 'テスト用' });
 ctx.SALES_RANK = {};
 (ctx.GAMES_JSON.playing || []).forEach(g => { if (g.rank) ctx.SALES_RANK[g.value] = g.rank; });
 const names = () => ctx.effectivePlaying().map(g => g.value);
@@ -193,19 +195,34 @@ console.log('⑥ 引きの記録と見送りログ');
 
   const rec = (pulls, res, hot) => ({ game: 'ブルーアーカイブ', pulls, res, hot, prm: BLUE, exp: P(pulls) });
 
-  // 天井まで回した記録は、当たっても外れても評価に使わない。
-  // ここを混ぜると「連数で押し切った」分が的中として積み上がってしまう。
-  check(ctx.isInformative(rec(200, 'target')) === false, '天井まで回した記録は評価に使わない');
-  check(ctx.isInformative(rec(30, 'target')) === true, '30連の記録は評価に使う');
-  const pity = ctx.luckOf([rec(200, 'target'), rec(200, 'lose')]);
-  check(pity.n === 0 && pity.flat === 2 && pity.diff === 0,
-    '天井まで回した記録は加点も減点もしない', JSON.stringify(pity));
+  // 天井まで苦戦して当てた記録は「途中で外れ続けた分」が−になる
+  const pity = ctx.luckOf([rec(200, 'target')]);
+  check(pity.n === 1 && pity.diff < -1, `200連かけて当てた記録は−になる（${pity.diff.toFixed(2)}回分）`);
+  const odd = ctx.luckOf([rec(200, 'lose')]);
+  check(odd.n === 0 && odd.flat === 1, '必ず当たる連数で外れている記録は、仕様と合わないので数えない');
 
   // 少ない連数で当てたときだけ大きく効く
   const fast = ctx.luckOf([rec(30, 'target')]);
   const miss = ctx.luckOf([rec(30, 'lose')]);
-  check(near(fast.diff, 0.81), `30連で目玉なら +0.81回分（実際 ${fast.diff.toFixed(2)}）`);
-  check(near(miss.diff, -0.19), `30連で外れなら −0.19回分（実際 ${miss.diff.toFixed(2)}）`);
+  check(near(fast.diff, 0.80), `30連で目玉なら +0.80回分（実際 ${fast.diff.toFixed(2)}）`);
+  check(near(miss.diff, -0.20), `30連で外れなら −0.20回分（実際 ${miss.diff.toFixed(2)}）`);
+
+  check(near(ctx.luckOf([{ ...rec(100, 'target'), hitAt: 27 }]).diff, fast.diff), '何連目で当たったか分かれば、その後に引いた分は数えない');
+
+  // 占いの効果がゼロの世界で「差がある」と言わないこと。
+  // 以前の計算は、帯内30連・帯外200連まで引く人だと80%の確率で誤判定していた。
+  {
+    let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const go = max => { let n = 0; while (n < max) { for (let k = 0; k < 10; k++) { n++;
+      if (n >= 200 || rnd() < 0.007) return rec(Math.ceil(n / 10) * 10, 'target'); } } return rec(max, 'lose'); };
+    let sig = 0; const T = 1500, N = 20;
+    for (let i = 0; i < T; i++) {
+      const A = ctx.luckOf(Array.from({ length: N }, () => go(30))), Z = ctx.luckOf(Array.from({ length: N }, () => go(200)));
+      const se = Math.sqrt(A.varr / A.n ** 2 + Z.varr / Z.n ** 2);
+      if (ctx._twoSidedP((A.diff / A.n - Z.diff / Z.n) / se) < 0.05) sig++;
+    }
+    check(sig / T < 0.08, `効果ゼロの模擬データで「差あり」と誤る割合が約5%（${(sig / T * 100).toFixed(1)}%）`);
+  }
 
   // SSRのみ・爆死はどちらも「目玉に届かなかった」
   check(ctx.isTargetHit(rec(30, 'ssr')) === false && ctx.isTargetHit(rec(30, 'target')) === true,
@@ -377,6 +394,47 @@ console.log('⑨ 記録のバックアップ');
   const dry = boot({});
   dry.mergeBackup(json, true);
   check(!('gov_pulls' in dry.__store), '確認段階（dryRun）では何も書き込まない');
+}
+
+// ── ⑩ 仕様の誤り・要確認の印・書き出しの取り消し ──────────────
+console.log('⑩ 仕様・要確認・書き出し');
+{
+  const c = boot({ gov_gachaspec: JSON.stringify({ プリコネR: { rate: 0.7, pity: 300 } }) });
+  const w = c.specForGame('鳴潮');
+  check(w.share === 0.5 && w.nextGuar === true, '鳴潮は50%のすり抜けあり・次は確定');
+  check(c.specForGame('プリコネR').pity === 200, 'プリコネRは200連（以前の自動入力300連が残っていても直る）');
+  check(c.pullParams({ game: '鳴潮', prm: { rate: 0.8, pity: 80, share: 1, nextGuar: false } }).share === 0.5,
+    '過去の記録も正しい方式で計算し直す');
+  const el = id => c.document.getElementById(id);
+  const save = (game, rate, pity) => { el('pf-game').value = game; el('pf-pulls').value = '10'; el('pf-rate').value = rate; el('pf-pity').value = pity; c.savePull(); };
+  save('NIKKE', '2', '200');
+  check(!c.gachaSpecs().NIKKE, '自動で入ったままの仕様は「自分の登録」として固定しない');
+  save('NIKKE', '1', '200');
+  check(c.gachaSpecs().NIKKE.rate === 1, '自分で直した仕様は保存する');
+
+  c.GAMES_JSON = { playing: [{ value: 'A"<b>', label: 'テストA', sunsetting: true, reason: '検索結果に無い（あ, い）' }], trending: [] };
+  c.renderPlayingList();
+  let h = el('play-list').innerHTML;
+  check(h.includes('検索結果に無い') && h.includes('✓ 遊べている') && !h.includes('<b>'), '要確認の理由が画面に出る（名前はエスケープ）');
+  c.ackPlayingTitle('A"<b>');
+  c.GAMES_JSON.playing[0].reason = '検索結果に無い（う, え）';
+  check(!c.effectivePlaying()[0].sunsetting, '「遊べている」で印が外れ、検索結果が日替わりしても戻らない');
+  c.GAMES_JSON.playing[0].reason = 'ストアに終了告知（サービス終了）';
+  check(c.effectivePlaying()[0].sunsetting, '理由が変わったら（終了告知など）また知らせる');
+  check('gachaOracle_playAck' in c.buildBackup().data, '「遊べている」もバックアップに入る');
+
+  Object.assign(c.GAMES_JSON.playing[0], { ended: true });
+  c.GAMES_JSON.playing.push({ value: 'B', label: 'B' });
+  c.renderPlayingList();
+  check(c.effectivePlaying().length === 2 && c.rankCandidates().join() === 'B' && !el('play-list').innerHTML.includes('遊べている'),
+    '終了発表済みのタイトルは一覧に残すが「引くべき」候補にはしない');
+
+  c.Blob = Blob; c.File = File;
+  c.navigator.canShare = () => true;
+  c.navigator.share = () => Promise.reject(new Error('AbortError'));
+  check(await c.exportBackup() === false && !('gov_last_backup' in c.__store), '共有画面で取り消したら「書き出し済み」にしない');
+  c.navigator.share = () => Promise.resolve();
+  check(await c.exportBackup() === true && 'gov_last_backup' in c.__store, '共有できたら書き出し日を記録する');
 }
 
 // ── ⑧ 見た目の土台（スマホで読める・押せる・はみ出さない）────────
