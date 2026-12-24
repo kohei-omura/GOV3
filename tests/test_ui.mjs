@@ -14,7 +14,7 @@
 
    実行:  node tests/test_ui.mjs
    ═══════════════════════════════════════════════════════════════ */
-import { readFileSync } from 'node:fs';
+import fs, { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
@@ -464,6 +464,33 @@ console.log('⑪ 画質と軽さ');
   check(/fonts\.googleapis\.com\/css2[^>]*crossorigin media="print"/.test(html), '書体が表示を待たせず、オフライン用に保存できる');
   check(ctx.CARD_MAX_PX <= 16777216, '保存画像が iPhone の上限（約1677万画素）を超えない');
   check([95, 85, 72, 0].every(v => vm.runInContext(`verdictOf(${v}).label`, ctx)), '点数の判定を画面と保存画像で共用している');
+}
+
+// ── ⑫ 引き継ぎとアイコン ──────────────────────────────────
+console.log('⑫ 引き継ぎとアイコン');
+{
+  const run = c => vm.runInContext(c, ctx);
+  const keys = run('_moveKeys()');
+  check(keys.every(k => typeof k === 'string' && k && k !== 'undefined'), '運ぶキーがすべて決まっている');
+  run(`localStorage.clear&&localStorage.clear();
+    localStorage.setItem(PULLS_KEY, JSON.stringify([{t:1,game:'原神',pulls:10,res:'miss'}]));
+    localStorage.setItem(PLAY_ADDED_KEY, JSON.stringify([{value:'テスト',label:'テスト'}]));
+    localStorage.setItem(PLAY_REMOVED_KEY, JSON.stringify(['鳴潮']));
+    localStorage.setItem(PLAY_ACK_KEY, JSON.stringify({'アズールレーン':1}));
+    localStorage.setItem('other_app', 'x');`);
+  const st = run('JSON.stringify(Move.parse(Move.code()).store)');
+  const got = Object.keys(JSON.parse(st));
+  check(['gov_pulls', 'gachaOracle_playAdded', 'gachaOracle_playRemoved', 'gachaOracle_playAck'].every(k => got.includes(k)),
+    '実績と、プレイ中一覧の手動変更がコードに入る');
+  check(!got.includes('other_app'), '別のアプリのデータは入らない');
+  check(run(`Move.apply('ただの文章') === 0 && Move.apply('GACHA-MOVE1:壊れた') === 0`), '壊れたコードは入らない');
+  const reset = html.slice(html.indexOf('function resetFortune'), html.indexOf('function resetFortune') + 700);
+  check(!/startsWith\('gachaOracle_'\)/.test(reset), 'リセットでプレイ中一覧の手動変更を消さない');
+  const root = new URL('../', import.meta.url);
+  const refs = [...html.matchAll(/href="\.\/(assets\/[^"?]+)/g)].map(m => m[1])
+    .concat(JSON.parse(fs.readFileSync(new URL('manifest.json', root), 'utf8')).icons.map(i => i.src.replace(/^\.\/|\?.*$/g, '')),
+      [...fs.readFileSync(new URL('sw.js', root), 'utf8').matchAll(/'\.\/(assets\/[^'?]+)/g)].map(m => m[1]));
+  check(refs.length >= 8 && refs.every(f => fs.existsSync(new URL(f, root))), '参照しているアイコンがすべて実在する');
 }
 
 console.log(failures === 0 ? '\n✅ 全テストパス' : `\n❌ ${failures}件の不一致`);

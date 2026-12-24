@@ -3,15 +3,14 @@
    - アプリシェルをキャッシュしてオフライン動作
    - 更新時は CACHE_VERSION を上げると自動入れ替え
    ═══════════════════════════════════════════════ */
-const CACHE_VERSION = 'gacha-oracle-v19';
+const CACHE_VERSION = 'gacha-oracle-v20';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/icon-512-maskable.png',
-  './assets/apple-touch-icon.png',
+  './assets/icon-192.png?v=2',
+  './assets/icon-512.png?v=2',
+  './assets/apple-touch-icon.png?v=2',
   './data/games.json',
   './data/calendar.json'
 ];
