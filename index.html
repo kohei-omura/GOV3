@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GACHA ORACLE">
-<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=2">
 <!-- 書体は画面の表示を待たせずに読む。crossorigin が無いと Service Worker が保存できず、毎回取り直しになる -->
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +100,12 @@ canvas.tw2{animation:twinkle 7.5s -3s ease-in-out infinite alternate}
   box-shadow:0 0 30px rgba(139,92,246,.25)}
 .oracle-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.09),transparent);pointer-events:none}
 .oracle-btn:hover{transform:translateY(-2px);box-shadow:0 10px 48px rgba(139,92,246,.5),0 0 60px rgba(201,168,76,.12)}
+/* 引き継ぎ */
+.move-btn{flex:1 1 auto;white-space:nowrap;min-height:42px;padding:9px 12px;border-radius:10px;font:600 .76rem 'Noto Serif JP',serif;cursor:pointer;
+  color:var(--text);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16)}
+.move-btn.main{color:#0E0A18;background:linear-gradient(135deg,#EDD070,#C9A84C);border-color:transparent}
+.move-ta{width:100%;margin-top:8px;padding:9px;border-radius:9px;font-size:16px;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18)}
+.movecard{padding:18px;margin-bottom:14px;border-color:rgba(237,208,112,.4)}
 /* 色の流れは、広い帯を横に動かして作る（背景位置を動かすと毎フレーム塗り直しになる） */
 .oracle-btn::before{content:'';position:absolute;inset:0 -100% 0 0;z-index:-1;pointer-events:none;
   background:linear-gradient(120deg,#3B1E8A,#6D28D9 45%,#8B5CF6 75%,#6D28D9);animation:gradShift 4s ease-in-out infinite alternate}
@@ -280,6 +287,7 @@ canvas.tw2{animation:twinkle 7.5s -3s ease-in-out infinite alternate}
     <span class="hdr-tag">血液型</span><span class="hdr-tag">紫微斗数</span>
   </div>
 </header>
+<div id="movebar"></div>
 <div id="launch-rank" style="margin-bottom:14px"></div>
 <div id="quick-actions" style="display:flex;gap:6px;margin-bottom:14px">
   <button type="button" onclick="openPullFormTop()" style="flex:1;padding:11px 8px;border-radius:12px;
@@ -503,6 +511,20 @@ canvas.tw2{animation:twinkle 7.5s -3s ease-in-out infinite alternate}
       <button type="button" class="rst-btn" style="flex:none;width:auto;margin-top:0;padding:8px 16px" onclick="saveBudget()">保存</button>
     </div>
     <div style="font-size:.66rem;color:var(--muted);margin-top:5px">設定すると実績タブに進捗バーが出ます（未設定なら表示されません）</div>
+  </div>
+
+  <div id="move-box" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
+    <div style="font-weight:700;font-size:.84rem;margin-bottom:6px">📲 アプリの入れ直し（引き継ぎ）</div>
+    <div style="font-size:.68rem;color:var(--muted);margin-bottom:10px;line-height:1.75">
+      アイコンを新しくするときなど、ホーム画面に追加し直しても記録と設定をそのまま運べます。<br>
+      ① ここで「コピー」→ ② Safariで開いて「ホーム画面に追加」→ ③ 新しいアプリで「貼り付け」→ ④ 中身が戻ったのを確かめてから古いアプリを削除<br>
+      コードには生年月日なども入ります。<b>LINEなどには貼らないでください。</b>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="move-btn main" onclick="Move.copy()">📦 引き継ぎコードをコピー</button>
+      <button type="button" class="move-btn" onclick="Move.paste('movepaste_s')">📥 貼り付けて引き継ぐ</button>
+    </div>
+    <textarea id="movepaste_s" class="move-ta" rows="3" placeholder="自動で読めない時は、ここに長押しで貼り付けてから「貼り付けて引き継ぐ」" style="display:none"></textarea>
   </div>
 
   <div id="backup-box" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
@@ -5000,12 +5022,13 @@ function _backupSpec() {
       [HOT_KEY]: function (r) { return r && r.id; },
       [PLAY_ADDED_KEY]: function (r) { return r && (r.value || r); },
       [PLAY_REMOVED_KEY]: null,
-      [HIDDEN_KEY]: null
+      [HIDDEN_KEY]: null,
+      gachaOracle_history: function (r) { return r && (r.savedAt + '|' + r.gameTitle); }
     },
     maps: [GSPEC_KEY, PLAY_ACK_KEY],
     scalars: [BUDGET_KEY, YEN_PER_PULL_KEY, 'gachaOracle_profile'],
     prefixes: [STONE_KEY],
-    caps: { [PULLS_KEY]: PULLS_MAX, [SKIPS_KEY]: SKIPS_MAX, [MYGAMES_KEY]: MYGAMES_MAX, [HOT_KEY]: HOT_PLAN_MAX }
+    caps: { [PULLS_KEY]: PULLS_MAX, [SKIPS_KEY]: SKIPS_MAX, [MYGAMES_KEY]: MYGAMES_MAX, [HOT_KEY]: HOT_PLAN_MAX, gachaOracle_history: 5 }
   };
 }
 function _backupAllowed(k, sp) {
@@ -5069,8 +5092,11 @@ function mergeBackup(obj, dryRun) {
       if (cur == null || cur === '' || cur === '""') { added[k] = 1; writes[k] = raw; }
     }
   });
-  if (!dryRun) Object.keys(writes).forEach(function (k) { try { localStorage.setItem(k, writes[k]); } catch (e) {} });
-  return { added: added, skipped: skipped };
+  var failed = 0;
+  if (!dryRun) Object.keys(writes).forEach(function (k) {
+    try { localStorage.setItem(k, writes[k]); } catch (e) { failed++; delete added[k]; }
+  });
+  return { added: added, skipped: skipped, failed: failed };
 }
 
 function exportBackup() {
@@ -5106,7 +5132,7 @@ function importBackupFile(input) {
         '引いた記録 ' + (a[PULLS_KEY] || 0) + '件\n見送り ' + (a[SKIPS_KEY] || 0) + '件\n' +
         'マイゲーム帳 ' + (a[MYGAMES_KEY] || 0) + '件\nガチャ仕様 ' + (a[GSPEC_KEY] || 0) + 'タイトル\n\nよろしいですか？';
       if (!confirm(msg)) return;
-      mergeBackup(obj, false);
+      if (mergeBackup(obj, false).failed) { _toast('端末の空き容量が足りず、一部を保存できませんでした'); return; }
       try { _rankCache = { key: '', rows: null }; localStorage.removeItem(RANK_STORE_KEY); } catch (e) {}
       try { refreshGameSelect(); } catch (e) {}
       try { renderMyGames(); } catch (e) {}
@@ -5134,6 +5160,112 @@ function renderBackupStatus() {
   el.style.color = days >= 30 && n ? '#FBBF24' : 'var(--muted)';
 }
 try { document.addEventListener('DOMContentLoaded', renderBackupStatus); } catch (e) {}
+
+/* MOVE-BEGIN ---------- 引き継ぎコード（ヒキツギ） ----------
+   ホーム画面アプリを入れ直す時に、端末の保存データ（記録・設定）を、
+   端末内のクリップボードだけで新しいアプリへ丸ごと運ぶ。ファイルにも外部にも出さない。
+   使い方: window.Move = createMove({appName, codePrefix, keyPrefixes, isFresh, notify}); Move.renderBar('movebar'); */
+(function(root){
+  'use strict';
+  function b64e(s){ return btoa(unescape(encodeURIComponent(s))); }
+  function b64d(s){ return decodeURIComponent(escape(atob(s))); }
+  function createMove(o){
+    o = o || {};
+    var P = o.codePrefix || 'APP-MOVE1:', name = o.appName || 'アプリ';
+    var note = o.notify || function(m){ try{ alert(m); }catch(e){} };
+    var ls = o.storage || root.localStorage;
+    function KPs(){ return (typeof o.keyPrefixes === 'function' ? o.keyPrefixes() : o.keyPrefixes) || []; }
+    function ours(k){ return !!k && KPs().some(function(p){ return k.indexOf(p) === 0; }); }
+    function snapshot(){ var st = {}; for (var i = 0; i < ls.length; i++){ var k = ls.key(i); if (ours(k)) st[k] = ls.getItem(k); } return st; }
+    function code(){ return P + b64e(JSON.stringify({ at: new Date().toISOString(), store: snapshot() })); }
+    function parse(raw){
+      raw = String(raw || ''); var i = raw.indexOf(P); if (i < 0) return null;
+      try{ var d = JSON.parse(b64d(raw.slice(i + P.length).replace(/\s/g, '')));
+           return d && d.store && typeof d.store === 'object' ? d : null; }catch(e){ return null; }
+    }
+    function apply(raw){
+      var d = parse(raw); if (!d) return 0; var n = 0;
+      if (o.merge) return o.merge(d);          // 上書きせず足し合わせるアプリ向け
+      Object.keys(d.store).forEach(function(k){
+        if (!ours(k) || typeof d.store[k] !== 'string') return;
+        try{ ls.setItem(k, d.store[k]); n++; }catch(e){}
+      });
+      return n;
+    }
+    function copyFallback(t){
+      try{ var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', '');
+           ta.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(ta);
+           ta.select(); ta.setSelectionRange(0, t.length); var ok = document.execCommand('copy'); ta.remove(); return ok; }
+      catch(e){ return false; }
+    }
+    function copy(){
+      var c = code(), n = Object.keys(parse(c).store).length;
+      var done = function(ok){ note(ok ? ('引き継ぎコードをコピーしました（' + n + '項目）。新しいアプリで「貼り付けて引き継ぐ」を押してください') : 'コピーできませんでした'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c).then(function(){ done(true); }, function(){ done(copyFallback(c)); });
+      else done(copyFallback(c));
+    }
+    function paste(taId){
+      var ta = taId && document.getElementById(taId), typed = ta && ta.value.trim();
+      var read = typed ? Promise.resolve(typed)
+        : (navigator.clipboard && navigator.clipboard.readText ? navigator.clipboard.readText().catch(function(){ return ''; }) : Promise.resolve(''));
+      return read.then(function(raw){
+        var valid = !!parse(raw), n = apply(raw);
+        if (valid && n < 0){ note('端末の空き容量が足りず、一部を保存できませんでした。古いアプリは消さないでください'); return 0; }
+        if (valid && !n){ note('このコードの中身は、すべて引き継ぎ済みです'); return 0; }
+        if (!n){ if (ta){ ta.style.display = ''; ta.focus(); } note('引き継ぎコードが見つかりません。下の欄に長押しで貼り付けてから、もう一度押してください'); return 0; }
+        var clear = (navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText('').catch(function(){}) : Promise.resolve();
+        return clear.then(function(){ note('引き継ぎました（' + n + '項目）。読み込み直します'); setTimeout(function(){ location.reload(); }, 1200); return n; });
+      });
+    }
+    function renderBar(elId){
+      var el = document.getElementById(elId || 'movebar'); if (!el) return;
+      var fresh = false; try{ fresh = (o.isFresh ? o.isFresh() : !Object.keys(snapshot()).length) && !sessionStorage.getItem(P + 'off'); }catch(e){}
+      if (!fresh){ el.innerHTML = ''; return; }
+      var id = (elId || 'movebar') + '_ta';
+      el.innerHTML = '<div class="glass movecard">'
+        + '<div style="font-weight:700;font-size:.92rem">📲 前のアプリから引き継ぎますか？</div>'
+        + '<div style="font-size:.74rem;line-height:1.75;margin:6px 0 10px;color:var(--muted)">前の' + name + 'の ⚙設定 →「引き継ぎコードをコピー」を押してから、ここで貼り付けると、記録と設定がそのまま戻ります。</div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="move-btn main" data-move="paste">📥 貼り付けて引き継ぐ</button>'
+        + '<button type="button" class="move-btn" data-move="close">閉じる</button></div>'
+        + '<textarea id="' + id + '" class="move-ta" rows="3" placeholder="自動で読めない時は、ここに長押しで貼り付け" style="display:none"></textarea></div>';
+      el.querySelector('[data-move=paste]').onclick = function(){ paste(id); };
+      el.querySelector('[data-move=close]').onclick = function(){ try{ sessionStorage.setItem(P + 'off', '1'); }catch(e){} renderBar(elId); };
+    }
+    return { code: code, parse: parse, apply: apply, copy: copy, paste: paste, renderBar: renderBar, snapshot: snapshot };
+  }
+  root.createMove = createMove;
+})(typeof window !== 'undefined' ? window : globalThis);
+/* MOVE-END */
+
+/* 引き継ぎの設定。運ぶキーはバックアップと同じ一覧（_backupSpec）で決め、
+   貼り付けも同じ「足し合わせ」で入れるので、今あるデータは消えない。 */
+function _moveKeys() {
+  var sp = _backupSpec();
+  return Object.keys(sp.lists).concat(sp.maps, sp.scalars, sp.prefixes);
+}
+/* 空のアプリか。iPhone の Safari では出さない：ホーム画面のアプリとは保存場所が別で、
+   Safari に貼り付けても新しいアプリには入らないため。 */
+function _isFreshApp() {
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios && !navigator.standalone) return false;
+  var sp = _backupSpec();
+  return !_lsKeys().some(function (k) {
+    if (!_backupAllowed(k, sp)) return false;
+    var v = localStorage.getItem(k);
+    return !!v && ['[]', '{}', '""', '0', 'null'].indexOf(v) < 0;
+  });
+}
+window.Move = window.createMove({
+  appName: ' GACHA ORACLE ', codePrefix: 'GACHA-MOVE1:', 
+  keyPrefixes: _moveKeys,   // 関数のまま渡す。この時点では後ろで宣言されるキー名がまだ空のため
+  isFresh: _isFreshApp, notify: function (m) { _toast(m); },
+  merge: function (d) {
+    var r = mergeBackup({ app: BACKUP_APP, format: BACKUP_FORMAT, data: d.store }, false);
+    return r.failed ? -1 : Object.keys(r.added).length;
+  }
+});
+document.addEventListener('DOMContentLoaded', function () { Move.renderBar('movebar'); });
 
 /* 実績タブ */
 function showStats() {
@@ -6481,10 +6613,9 @@ function refreshGameSelect(){
 
 function resetFortune(){
   try{
-    // gachaOracle_ で始まるキーを削除（breakdown と history は保持）
-    SS.keys()
-      .filter(k=>k.startsWith('gachaOracle_') && k!=='gachaOracle_breakdown' && k!=='gachaOracle_history' && k!=='gachaOracle_profile' && k!=='gachaOracle_installDismissed')
-      .forEach(k=>SS.remove(k));
+    // 消すのは今の鑑定結果だけ。以前は gachaOracle_ で始まるキーをまとめて消していたため、
+    // プレイ中一覧の手動追加・削除や「遊べている」の印まで一緒に消えていた。
+    SS.remove('gachaOracle_result'); SS.remove('gachaOracle_key');
   }catch(e){}
   const el=document.getElementById('result');
   el.innerHTML='';

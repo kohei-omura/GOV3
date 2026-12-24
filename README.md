@@ -10,7 +10,7 @@ index.html        アプリ本体（単一ファイル。暦エンジンも占�
 manifest.json     PWA の定義
 sw.js             Service Worker（オフライン動作・キャッシュ）
 
-assets/           アイコン
+assets/           アイコン（元の絵は design/icon.html）
 data/             自動更新されるデータ
   games.json        プレイ中／人気タイトルとセルラン（毎日更新）
   calendar.json     六曜・月齢・旧暦の実測値（毎週更新）
